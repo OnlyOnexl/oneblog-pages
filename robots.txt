@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Disallow private or admin paths
+Disallow: /admin/
+Disallow: /twikoo-admin/
+Disallow: /data/search/
+Disallow: /search/
+# /docs/ 多为目录空壳（正文在 /linux/ /topics/ 等短链）；勿收录重复页
+Disallow: /docs/
+
+# Allow search engines to crawl main content
+Allow: /posts/
+Allow: /categories/
+Allow: /tags/
+Allow: /linux/
+Allow: /frontend/
+Allow: /code/
+Allow: /hacker/
+Allow: /topics/
+Allow: /topic/
+Allow: /tools/
+Allow: /yule/
+Allow: /life/
+Allow: /love/
+Allow: /about/
+Allow: /moments/
+
+# Sitemap
+Sitemap: https://one.onedayxyy.cn/sitemap.xml

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" role="img" aria-label="Docs home hero">
+  <defs>
+    <linearGradient id="vpBolt" x1="48" y1="36" x2="252" y2="284" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41D1FF"/>
+      <stop offset="1" stop-color="#BD34FE"/>
+    </linearGradient>
+    <linearGradient id="vpCard" x1="72" y1="56" x2="248" y2="264" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F0F0F5"/>
+    </linearGradient>
+  </defs>
+  <rect x="56" y="48" width="208" height="224" rx="36" fill="url(#vpCard)" stroke="#E2E2E3" stroke-width="3"/>
+  <path d="M168 76L108 178h52l-18 66 88-120h-56l34-48z" fill="url(#vpBolt)"/>
+  <rect x="92" y="214" width="72" height="10" rx="5" fill="#D0D0D6"/>
+  <rect x="92" y="234" width="48" height="10" rx="5" fill="#E2E2E3"/>
+</svg>

@@ -1,0 +1,127 @@
+{
+  "updatedAt": "2026-12-11T13:35:36.121Z",
+  "source": "onedayxyy.cn/about/friend-links/",
+  "count": 15,
+  "sites": [
+    {
+      "name": "One",
+      "url": "https://onedayxyy.cn/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/xyy-logo_5d4db049.webp",
+      "description": "明心见性，爱自己",
+      "generator": "Hugo",
+      "group": "个人站点"
+    },
+    {
+      "name": "张洪Heo",
+      "url": "https://blog.zhheo.com/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/blog.zhheo.com_3911d6dd.avif",
+      "description": "分享设计与科技生活！",
+      "generator": "",
+      "group": "博客大佬"
+    },
+    {
+      "name": "POETIZE-最美博客",
+      "url": "https://poetize.cn/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/POETIZE-logo_de0d46a6.avif",
+      "description": "高品质的个人网站系统！",
+      "generator": "",
+      "group": "博客大佬"
+    },
+    {
+      "name": "Grtsinry43’s Blog",
+      "url": "https://blog.grtsinry43.com/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/blog.grtsinry43.com_0cbb8723.avif",
+      "description": "总之岁月漫长，然而值得等待",
+      "generator": "",
+      "group": "博客大佬"
+    },
+    {
+      "name": "Hyde Blog",
+      "url": "https://seasir.top/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/seasir.top_avatar_9f0d71b2.avif",
+      "description": "人心中的成见是一座大山",
+      "generator": "",
+      "group": "astro道友"
+    },
+    {
+      "name": "KOK",
+      "url": "https://kok.plus/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/kok.plus_0efb19dc_tx_46cec5ff.jpeg",
+      "description": "关注我让你亏得更多",
+      "generator": "",
+      "group": "hugo道友"
+    },
+    {
+      "name": "编程随笔",
+      "url": "https://xiaoying.org.cn/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/vp.xiaoying.org.cn_bbe622da.avif",
+      "description": "常用组件及代码封装",
+      "generator": "Hugo",
+      "group": "hugo道友"
+    },
+    {
+      "name": "粥里有勺糖",
+      "url": "https://sugarat.top/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/image-20261103112747.avif",
+      "description": "你的指尖,拥有改变世界的力量",
+      "generator": "VitePress",
+      "group": "vitepress道友"
+    },
+    {
+      "name": "\\U0001F54A️灵阈研都",
+      "url": "https://gl.baimu.live/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/image-20261014072935.avif",
+      "description": "风铃白木",
+      "generator": "",
+      "group": "wordpress道友"
+    },
+    {
+      "name": "王嘉祥",
+      "url": "https://blog.jiaxiang.wang/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/blog.jiaxiang.wang_19781ab2.avif",
+      "description": "唱响科普和人生兴事，分享科技与美好生活（rust写的zola主题，移植于张洪heo）",
+      "generator": "",
+      "group": "张洪Heo风格博客"
+    },
+    {
+      "name": "时光驿站",
+      "url": "https://blog.ksah.cn",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/notes.ksah.cn_59049fc2_logo_bc87da76.svg",
+      "description": "分享技术与科技生活",
+      "generator": "Astro",
+      "group": "张洪Heo风格博客"
+    },
+    {
+      "name": "张萌萌",
+      "url": "https://blog.nw177.cn",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/avatar_12aad938.webp",
+      "description": "春风得意马蹄疾 一日看尽长安花。",
+      "generator": "",
+      "group": "技术类"
+    },
+    {
+      "name": "小盖",
+      "url": "https://xiaogai.fun/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/image-20260802010526.avif",
+      "description": "做有意思的事情。",
+      "generator": "",
+      "group": "文艺"
+    },
+    {
+      "name": "风·墨",
+      "url": "https://vind.ink/",
+      "avatar": "https://oneimg.onedayxyy.cn/images/site-icons/icon_c1a96e74.png",
+      "description": "风舞弦，墨凝影",
+      "generator": "",
+      "group": "简约风"
+    },
+    {
+      "name": "w3c-yyds博客架构",
+      "url": "https://public.w3c.cool/",
+      "avatar": "https://public.w3c.cool/logo.svg",
+      "description": "666得博客架构",
+      "generator": "Astro",
+      "group": "简约风"
+    }
+  ]
+}

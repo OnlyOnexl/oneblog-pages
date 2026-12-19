@@ -1,0 +1,126 @@
+{
+  "version": "20261219-0005f1e0fbd0",
+  "buildTime": "2026-12-19T15:51:30.234Z",
+  "mode": "light+shards",
+  "lightFile": "light-0005f1e0fbd0.json.gz",
+  "indexFile": "index.json.gz",
+  "shards": [
+    {
+      "id": 0,
+      "file": "shards/shard-0-3e890186ee43.json.gz",
+      "docs": 72,
+      "size": 192566,
+      "hash": "3e890186ee43"
+    },
+    {
+      "id": 1,
+      "file": "shards/shard-1-a620a19d0582.json.gz",
+      "docs": 68,
+      "size": 192689,
+      "hash": "a620a19d0582"
+    },
+    {
+      "id": 2,
+      "file": "shards/shard-2-11b47d89e985.json.gz",
+      "docs": 71,
+      "size": 404429,
+      "hash": "11b47d89e985"
+    },
+    {
+      "id": 3,
+      "file": "shards/shard-3-f1fec4f580a4.json.gz",
+      "docs": 80,
+      "size": 409764,
+      "hash": "f1fec4f580a4"
+    },
+    {
+      "id": 4,
+      "file": "shards/shard-4-85547018b535.json.gz",
+      "docs": 75,
+      "size": 218293,
+      "hash": "85547018b535"
+    },
+    {
+      "id": 5,
+      "file": "shards/shard-5-4cab83b36a97.json.gz",
+      "docs": 66,
+      "size": 215889,
+      "hash": "4cab83b36a97"
+    },
+    {
+      "id": 6,
+      "file": "shards/shard-6-6865e57dc941.json.gz",
+      "docs": 81,
+      "size": 211190,
+      "hash": "6865e57dc941"
+    },
+    {
+      "id": 7,
+      "file": "shards/shard-7-6709801ca406.json.gz",
+      "docs": 63,
+      "size": 244736,
+      "hash": "6709801ca406"
+    },
+    {
+      "id": 8,
+      "file": "shards/shard-8-982c1e66d8f2.json.gz",
+      "docs": 72,
+      "size": 156039,
+      "hash": "982c1e66d8f2"
+    },
+    {
+      "id": 9,
+      "file": "shards/shard-9-65d241111dee.json.gz",
+      "docs": 84,
+      "size": 308964,
+      "hash": "65d241111dee"
+    },
+    {
+      "id": 10,
+      "file": "shards/shard-10-0190f8cdea01.json.gz",
+      "docs": 63,
+      "size": 225891,
+      "hash": "0190f8cdea01"
+    },
+    {
+      "id": 11,
+      "file": "shards/shard-11-042284e3bdde.json.gz",
+      "docs": 66,
+      "size": 229140,
+      "hash": "042284e3bdde"
+    },
+    {
+      "id": 12,
+      "file": "shards/shard-12-f7aed8e39cc6.json.gz",
+      "docs": 64,
+      "size": 204806,
+      "hash": "f7aed8e39cc6"
+    },
+    {
+      "id": 13,
+      "file": "shards/shard-13-6fb76512e269.json.gz",
+      "docs": 62,
+      "size": 247400,
+      "hash": "6fb76512e269"
+    },
+    {
+      "id": 14,
+      "file": "shards/shard-14-8dd56e4a946a.json.gz",
+      "docs": 77,
+      "size": 267776,
+      "hash": "8dd56e4a946a"
+    },
+    {
+      "id": 15,
+      "file": "shards/shard-15-0333407a454f.json.gz",
+      "docs": 70,
+      "size": 222563,
+      "hash": "0333407a454f"
+    }
+  ],
+  "documentCount": 1134,
+  "lightSize": 520682,
+  "size": 520682,
+  "hash": "0005f1e0fbd0b887dddcb7796032714ca3054cc03f9fb3ef95c535b384b573f5",
+  "integrity": "sha256-AAXx4PvQuIfd3Ld5YDJxTKMFTMA/n7PvlcU1s4S1c/U="
+}

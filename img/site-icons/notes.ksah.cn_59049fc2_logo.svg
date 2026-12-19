@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 18.33 20.75">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#_未命名的渐变_2);
+      }
+
+      .cls-2 {
+        fill: url(#_未命名的渐变_3);
+      }
+
+      .cls-3 {
+        fill: url(#_未命名的渐变);
+      }
+
+      .cls-4 {
+        fill: url(#_未命名的渐变_466);
+      }
+
+      .cls-5 {
+        fill: #5d9cf9;
+      }
+    </style>
+    <radialGradient id="_未命名的渐变" data-name="未命名的渐变" cx="9.16" cy="756.38" fx="9.16" fy="756.38" r="9.79" gradientTransform="translate(0 -746)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#06a1ff"/>
+    </radialGradient>
+    <radialGradient id="_未命名的渐变_2" data-name="未命名的渐变 2" cx="9.16" cy="756.38" fx="9.16" fy="756.38" r="9.79" gradientTransform="translate(0 -746)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#06a1ff"/>
+    </radialGradient>
+    <radialGradient id="_未命名的渐变_3" data-name="未命名的渐变 3" cx="9.16" cy="756.38" fx="9.16" fy="756.38" r="9.78" gradientTransform="translate(0 -746)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#06a1ff"/>
+    </radialGradient>
+    <linearGradient id="_未命名的渐变_466" data-name="未命名的渐变 466" x1="5.05" y1="11.44" x2="12.99" y2="11.44" gradientTransform="translate(0 22) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ad8ff" stop-opacity="0"/>
+      <stop offset=".02" stop-color="#26c8ff" stop-opacity=".16"/>
+      <stop offset=".06" stop-color="#22b6ff" stop-opacity=".36"/>
+      <stop offset=".09" stop-color="#1ea5ff" stop-opacity=".53"/>
+      <stop offset=".13" stop-color="#1b97ff" stop-opacity=".67"/>
+      <stop offset=".17" stop-color="#198cff" stop-opacity=".79"/>
+      <stop offset=".21" stop-color="#1783ff" stop-opacity=".88"/>
+      <stop offset=".25" stop-color="#167dff" stop-opacity=".95"/>
+      <stop offset=".29" stop-color="#157aff" stop-opacity=".99"/>
+      <stop offset=".35" stop-color="#1579ff"/>
+      <stop offset=".45" stop-color="#1873fd"/>
+      <stop offset=".58" stop-color="#2363f7"/>
+      <stop offset=".72" stop-color="#3549ed"/>
+      <stop offset=".87" stop-color="#4e24e1"/>
+      <stop offset="1" stop-color="#6800d4"/>
+    </linearGradient>
+  </defs>
+  <g id="_图层_1-2" data-name="_图层_1">
+    <g id="_图层_1-2">
+      <g>
+        <path class="cls-5" d="M8.43,16.16l-4.46-2.58v-5.14L0,6.15v9.73l8.43,4.87v-4.58h0Z"/>
+        <path class="cls-5" d="M4.7,7.17l4.46-2.58,4.46,2.58,3.98-2.3L9.16,0,.72,4.88l3.98,2.3h0Z"/>
+        <path class="cls-5" d="M14.35,13.58l-4.46,2.58v4.58l8.44-4.87V6.15l-3.98,2.3v5.14h0Z"/>
+      </g>
+      <g>
+        <path class="cls-3" d="M8.43,16.16l-4.46-2.58v-5.14L0,6.15v9.73l8.43,4.87v-4.58h0Z"/>
+        <path class="cls-1" d="M4.7,7.17l4.46-2.58,4.46,2.58,3.98-2.3L9.16,0,.72,4.88l3.98,2.3h0Z"/>
+        <path class="cls-2" d="M14.35,13.58l-4.46,2.58v4.58l8.44-4.87V6.15l-3.98,2.3v5.14h0Z"/>
+      </g>
+    </g>
+  </g>
+  <g id="_图层_2">
+    <path class="cls-4" d="M10.5,9.58l1.47,4.13-1.79.08-1.02-2.91-1.04,1-.44,1.93-1.77.08-.85.06c.23-.04.43-.09.59-.16.17-.06.27-.13.3-.2l1.39-6.04c0-.06-.09-.11-.25-.15s-.34-.07-.55-.09l2.27-.08h.03s.08.01.13.03.07.05.09.08c.02.02.03.05.04.09v.13l-.43,1.86,2.2-2.17,2.12-.09-2.49,2.4v.02Z"/>
+  </g>
+</svg>
