@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面包屑测试</title>
+  <style>
+    /* 基础样式模拟 */
+    :root {
+      --vp-c-border: #e5e7eb;
+      --vp-c-text-1: #1f2937;
+      --vp-c-text-2: #6b7280;
+      --primary-color: #08aeea;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f9fafb;
+    }
+    
+    .test-container {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .test-label {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    
+    /* ========== PC端样式 ========== */
+    .pc-breadcrumb-demo .tk-article-breadcrumb {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__item {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      float: none;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__separator {
+      display: flex;
+      align-items: center;
+      color: var(--vp-c-border);
+      margin: 0 3px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__home {
+      display: flex;
+      align-items: center;
+      transition: color 0.25s ease;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__home svg {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__inner {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__inner a {
+      font-weight: 500;
+      color: var(--vp-c-text-1);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__inner a:hover {
+      color: var(--primary-color);
+    }
+    
+    .pc-breadcrumb-demo .tk-breadcrumb__inner span {
+      color: var(--vp-c-text-2);
+      font-weight: 400;
+    }
+    
+    /* ========== 移动端样式（修复前） ========== */
+    .mobile-old-demo {
+      max-width: 414px;
+    }
+    
+    .mobile-old-demo .tk-article-breadcrumb {
+      font-size: 15px;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      font-size: 13px;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb__item {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      float: none;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb__separator {
+      color: var(--vp-c-border);
+      margin: 0 3px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb__home {
+      margin: 0;
+      padding: 0;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb__home svg {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .mobile-old-demo .tk-breadcrumb__inner {
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* ========== 移动端样式（修复后 - 本次修改） ========== */
+    .mobile-new-demo {
+      max-width: 414px;
+    }
+    
+    .mobile-new-demo .tk-article-breadcrumb {
+      font-size: 15px;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb {
+      display: flex !important;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 !important;
+      font-size: 13px;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__item {
+      display: flex;
+      align-items: center;
+      gap: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      float: none;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__inner {
+      display: flex;
+      align-items: center;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__inner a {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__home {
+      display: flex;
+      align-items: center;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__home svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+    
+    .mobile-new-demo .tk-breadcrumb__separator {
+      display: flex;
+      align-items: center;
+      color: var(--vp-c-border);
+      margin: 0 2px !important;
+      font-size: 12px;
+      line-height: 1;
+      padding: 0 !important;
+    }
+    
+    /* 测量标尺 */
+    .ruler {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    
+    .ruler-bar {
+      height: 2px;
+      background: #ef4444;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>面包屑样式对比测试</h1>
+  
+  <!-- PC端 -->
+  <div class="test-container">
+    <div class="test-label">PC端样式（margin: 0 3px）</div>
+    <div class="pc-breadcrumb-demo">
+      <div class="tk-article-breadcrumb">
+        <nav class="tk-breadcrumb" aria-label="Breadcrumb">
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/" class="tk-breadcrumb__home hover-color">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2M568 868H456V664h112zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3z"/>
+                </svg>
+              </a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/topics/">专题</a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <span>RouxZhee</span>
+            </span>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 移动端（修复前） -->
+  <div class="test-container">
+    <div class="test-label">移动端样式 - 修复前（margin: 0 3px，无flex布局优化）</div>
+    <div class="mobile-old-demo">
+      <div class="tk-article-breadcrumb">
+        <nav class="tk-breadcrumb" aria-label="Breadcrumb">
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/" class="tk-breadcrumb__home hover-color">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2M568 868H456V664h112zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3z"/>
+                </svg>
+              </a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/topics/">专题</a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <span>RouxZhee</span>
+            </span>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 移动端（修复后） -->
+  <div class="test-container">
+    <div class="test-label">移动端样式 - 修复后（margin: 0 2px，完整flex布局，全面清零）</div>
+    <div class="mobile-new-demo">
+      <div class="tk-article-breadcrumb">
+        <nav class="tk-breadcrumb" aria-label="Breadcrumb">
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/" class="tk-breadcrumb__home hover-color">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M946.5 505L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.9 63.9 0 0 0-18.8 46c.4 35.2 29.7 63.3 64.9 63.3h42.5V940h691.8V614.3h43.4c17.1 0 33.2-6.7 45.3-18.8a63.6 63.6 0 0 0 18.7-45.3c0-17-6.7-33.1-18.8-45.2M568 868H456V664h112zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7 23.1 23.1L882 542.3z"/>
+                </svg>
+              </a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <a href="/topics/">专题</a>
+            </span>
+            <span class="tk-breadcrumb__separator">/</span>
+          </span>
+          <span class="tk-breadcrumb__item">
+            <span class="tk-breadcrumb__inner">
+              <span>RouxZhee</span>
+            </span>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </div>
+  
+  <div class="test-container">
+    <div class="test-label">说明</div>
+    <ul style="font-size: 14px; color: #4b5563; line-height: 1.8;">
+      <li><strong>PC端</strong>：margin: 0 3px，用户反馈效果正常</li>
+      <li><strong>移动端修复前</strong>：margin: 0 3px，用户反馈间距太大，且"/"不对齐</li>
+      <li><strong>移动端修复后</strong>：margin: 0 2px，完整flex布局，所有元素清零margin/padding，SVG改为block</li>
+    </ul>
+  </div>
+</body>
+</html>

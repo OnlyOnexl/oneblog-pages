@@ -1,0 +1,1 @@
+(function(){document.addEventListener("DOMContentLoaded",function(){const e=document.querySelector("[data-dynamic-link]");if(!e)return;const n=window.location.origin+window.location.pathname,t=n.replace(/\/$/,"");e.href=t,e.textContent=t})})()

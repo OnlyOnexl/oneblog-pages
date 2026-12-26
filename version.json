@@ -1,0 +1,15 @@
+{
+  "version": "2026.12.26-fbf6ae",
+  "themeVersion": "2026.12.26-fbf6ae",
+  "buildStamp": "2026.12.26-fbf6ae-16",
+  "date": "2026.12.26",
+  "commit": "fbf6ae",
+  "commitsToday": 16,
+  "name": "OneBlog",
+  "description": "OneBlog 主题与站点产品版本（用于后台一键升级）",
+  "generatedAt": "2026-12-26T04:09:31.797Z",
+  "upstream": {
+    "url": "https://cnb.cool/onedayxyy/oneblogpublic.git",
+    "branch": "master"
+  }
+}

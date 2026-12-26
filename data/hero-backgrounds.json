@@ -1,0 +1,37 @@
+{
+  "images": [
+    {
+      "url": "https://img2.onedayxyy.cn/bizhi/banner/2.avif",
+      "note": "~47KB LCP"
+    },
+    {
+      "url": "https://img2.onedayxyy.cn/bizhi/banner/5.avif",
+      "note": "~48KB LCP"
+    },
+    {
+      "url": "https://img2.onedayxyy.cn/bizhi/banner/3.avif",
+      "note": "~53KB LCP"
+    },
+    {
+      "url": "https://img2.onedayxyy.cn/bizhi/banner/1.avif",
+      "note": "~95KB carousel-only"
+    }
+  ],
+  "mobileImages": [
+    {
+      "url": "https://oneimg.onedayxyy.cn/images/image-20260804185354.avif",
+      "title": "gyy1",
+      "note": "~18KB LCP（图床不支持 ?w 裁切，必须用轻量原图）"
+    },
+    {
+      "url": "https://oneimg.onedayxyy.cn/images/image-20260804185410.avif",
+      "title": "gyy2",
+      "note": "~28KB"
+    },
+    {
+      "url": "https://oneimg.onedayxyy.cn/images/image-20260721102119.avif",
+      "title": "8",
+      "note": "~114KB carousel-only"
+    }
+  ]
+}

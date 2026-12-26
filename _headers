@@ -1,0 +1,139 @@
+# 静态资源长期缓存（EdgeOne Pages / Netlify / Cloudflare Pages 兼容）
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800
+
+/data/comments/runtime/*
+  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600
+
+/data/comments/pages/*
+  Cache-Control: public, max-age=300, s-maxage=600, stale-while-revalidate=3600
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/libs/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=86400
+
+# 搜索索引：manifest 短缓存；hashed light/shards 可 immutable
+/data/search/manifest.json
+  Cache-Control: public, max-age=60, s-maxage=300, must-revalidate
+
+/data/search/light-*.json.gz
+  Content-Type: application/json; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/search/shards/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/search/*
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400
+
+/data/search/index.json.gz
+  Content-Type: application/json; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400
+
+# 最新评论快照：短缓存 + 边缘可复用，构建更新后较快生效
+/data/recent-comments.json
+  Cache-Control: public, max-age=300, s-maxage=1800, stale-while-revalidate=3600
+
+# 基础安全头（全站）
+# pretty URL 的 Cache-Control 见 oneblog-site/edgeone.json（避免 /* 覆盖 /css/* 等长缓存）
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# HTML / 目录页：边缘长缓存（middleware 已不再拦页面，靠 CDN 命中省边缘函数 CPU）
+# pretty URL（/topics/foo/）不匹配 /**/*.html，故用 /* 兜底；更具体的 /css/* 等规则优先
+/index.html
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400
+
+/
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400
+
+/**/*.html
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+
+/404.html
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=3600
+
+# RSS
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+/feed
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+# 预压缩旁路：middleware rewrite 到 *.gz 后依赖这些头（勿对未压缩路径设 Content-Encoding）
+/**/*.html.gz
+  Content-Type: text/html; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=60
+/index.html.gz
+  Content-Type: text/html; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
+
+/**/*.css.gz
+  Content-Type: text/css; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=31536000, immutable
+
+/**/*.js.gz
+  Content-Type: application/javascript; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=31536000, immutable
+
+/**/*.mjs.gz
+  Content-Type: application/javascript; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=31536000, immutable
+
+/**/*.svg.gz
+  Content-Type: image/svg+xml
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/**/*.json.gz
+  Content-Type: application/json; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/**/*.xml.gz
+  Content-Type: application/xml; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+
+/feed.xml.gz
+  Content-Type: application/rss+xml; charset=utf-8
+  Content-Encoding: gzip
+  Vary: Accept-Encoding
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
