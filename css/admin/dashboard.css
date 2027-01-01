@@ -1,0 +1,148 @@
+/* Dashboard — Tailwind CDN handles layout; this file covers form/editor chrome */
+
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  background: #fff;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: #3730a3;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #fecdd3;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #ffe4e6;
+}
+
+.nav-item {
+  color: #94a3b8;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.nav-item.is-active {
+  background: rgba(79, 70, 229, 0.25);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* EasyMDE */
+.EasyMDEContainer {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.EasyMDEContainer .CodeMirror {
+  border: none;
+  border-radius: 0;
+  min-height: 320px;
+  font-size: 0.875rem;
+  background: #f8fafc;
+}
+
+.editor-toolbar {
+  border: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  background: #fff;
+}
+
+.editor-toolbar button {
+  color: #475569 !important;
+}
+
+.editor-preview,
+.editor-preview-side {
+  background: #fff;
+}
+
+@media (max-width: 1023px) {
+  #app-panel {
+    display: block;
+  }
+  #app-panel > aside {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  #side-nav {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+  }
+  #side-nav .nav-item {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}

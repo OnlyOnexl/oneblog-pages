@@ -1,0 +1,14 @@
+{
+  "interval": 14000,
+  "images": [
+    "https://img2.onedayxyy.cn/bizhi/banner/2.avif",
+    "https://img2.onedayxyy.cn/bizhi/banner/5.avif",
+    "https://img2.onedayxyy.cn/bizhi/banner/3.avif",
+    "https://img2.onedayxyy.cn/bizhi/banner/1.avif"
+  ],
+  "mobileImages": [
+    "https://oneimg.onedayxyy.cn/images/image-20260804185354.avif",
+    "https://oneimg.onedayxyy.cn/images/image-20260804185410.avif",
+    "https://oneimg.onedayxyy.cn/images/image-20260721102119.avif"
+  ]
+}

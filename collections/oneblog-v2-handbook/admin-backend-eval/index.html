@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CgGciHGN.js"></script><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.2O3HdVj2.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="generator" content="Astro"><title>轻量博客后台选型评估 | One</title><meta name="description" content="对照 w3c 建议与现有 OneBlog / OneBlog-v2 后台，评估轻量后台方案：主题配置、文章/文档库编辑、Markdown 体验与动态更新。"><meta name="author" content="One"><meta name="theme-color" content="#425AEF"><link rel="canonical" href="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/"><link rel="ard" href="/.well-known/ard.json"><link rel="alternate" type="text/markdown" href="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/index.md"><meta property="og:type" content="article"><meta property="og:title" content="轻量博客后台选型评估"><meta property="og:description" content="对照 w3c 建议与现有 OneBlog / OneBlog-v2 后台，评估轻量后台方案：主题配置、文章/文档库编辑、Markdown 体验与动态更新。"><meta property="og:url" content="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/"><meta property="og:image" content="https://oneblogv2.onedayxyy.cn/img/covers/6.avif"><meta property="og:site_name" content="One"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="轻量博客后台选型评估"><meta name="twitter:description" content="对照 w3c 建议与现有 OneBlog / OneBlog-v2 后台，评估轻量后台方案：主题配置、文章/文档库编辑、Markdown 体验与动态更新。"><meta name="twitter:url" content="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/"><meta name="twitter:image" content="https://oneblogv2.onedayxyy.cn/img/covers/6.avif"><meta property="article:published_time" content="2026-12-31"><meta property="article:section" content="架构"><meta property="article:tag" content="架构"><meta property="article:tag" content="后台"><meta property="article:tag" content="OneBlog-v2"><meta property="article:tag" content="评估"><script type="application/ld+json">{"@context":"https://schema.org","@id":"https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/#posting","@type":"Article","name":"轻量博客后台选型评估","url":"https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/","description":"对照 w3c 建议与现有 OneBlog / OneBlog-v2 后台，评估轻量后台方案：主题配置、文章/文档库编辑、Markdown 体验与动态更新。","image":"https://oneblogv2.onedayxyy.cn/img/covers/6.avif","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","@id":"https://oneblogv2.onedayxyy.cn/#website","url":"https://oneblogv2.onedayxyy.cn/","name":"One","inLanguage":"zh-CN"},"mainEntityOfPage":"https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/","headline":"轻量博客后台选型评估","datePublished":"2026-12-31","dateModified":"2026-12-31","author":[{"@type":"Person","@id":"https://oneblogv2.onedayxyy.cn/#person","name":"One","url":"https://oneblogv2.onedayxyy.cn/about/"}],"publisher":{"@type":"Organization","name":"One","logo":{"@type":"ImageObject","url":"https://oneblogv2.onedayxyy.cn/img/logo.webp"}},"wordCount":2483,"keywords":["架构","后台","OneBlog-v2","评估"],"articleSection":["架构"]}</script><link class="activity-hreflang" rel="alternate" hreflang="zh-CN" href="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/"><link rel="alternate" type="application/rss+xml" title="One" href="/rss.xml"><link rel="alternate" type="application/rss+xml" title="One - 文章" href="/articles.xml"><link rel="alternate" type="application/rss+xml" title="One - 动态" href="/threads.xml"><link rel="alternate" type="application/rss+xml" title="One - 时间线" href="/timeline.xml"><link rel="alternate" type="application/atom+xml" title="One - 综合时间线 Atom" href="/atom.xml"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/img/logo.webp"><link rel="apple-touch-icon" href="/img/logo.webp"><link rel="stylesheet" href="/dist/css/base.c57bf108a6d029db.css"><link rel="stylesheet" href="/icon/font.7ddf0ccc95fc17ed.css"><link rel="stylesheet" href="/dist/css/collection.a9faf2b2402886c4.css"><link rel="stylesheet" href="/dist/css/post.ca41f64abbce6090.css"><link rel="stylesheet" href="/css/i18n.ad6a61f139826034.css"><link rel="stylesheet" href="/css/custom.655744a86425a1a2.css"><link rel="stylesheet" href="/libs/snackbar/snackbar.min.css"><link rel="stylesheet" media="not all" id="read-mode-styles" href="/css/read-mode.25f7a8f2defd494e.css"><link rel="stylesheet" href="/libs/tocbot/4.18.2/tocbot.css"><style id="wjx-theme-styles">[data-theme=light]{--wjx-theme:#425AEF;--wjx-theme-op:#425AEF23;--wjx-theme-op-deep:#425AEFdd;--wjx-theme-none:#425AEF00}[data-theme=dark]{--wjx-theme:#f2b94b;--wjx-theme-op:#f2b94b23;--wjx-theme-op-deep:#f2b94bdd;--wjx-theme-none:#f2b94b00}:root{--wjx-main:var(--wjx-theme)!important;--wjx-main-op:var(--wjx-theme-op)!important;--wjx-main-op-deep:var(--wjx-theme-op-deep)!important;--wjx-main-none:var(--wjx-theme-none)!important}</style><style id="wjx-font-styles">:root{--site-font-family:LXGW WenKai, PingFang SC, Microsoft YaHei, Songti SC, serif,"Hiragino Sans GB","Microsoft YaHei",sans-serif}body{font-family:var(--site-font-family)}#aside-content .author-info__description,#aside-content .author-info__name,#site-name,#site-subtitle,#site-title,#error-wrap .error-content .error-info{font-family:var(--site-font-family)}</style><style>:root{--code-max-height:300px}</style><script data-astro-rerun id="site-config">var GLOBAL_CONFIG={"htmlType":"post","postTitle":"轻量博客后台选型评估","language":"zh-CN","timeZone":"Asia/Shanghai","isPost":true,"isHome":false,"isMusic":false,"i18n":{"back_top":"返回顶部","today":"今天","old_browser":"为了保护访客访问安全，本站已停止对你正在使用的过低版本浏览器的支持","close":"关闭","outdated":"本文最后更新于 {date}，文章内容可能已经过时。","download_failed":"图片下载失败","paste_failed":"无法读取剪贴板，请使用系统粘贴命令"},"copy":{"success":"复制成功","failed":"复制失败"},"passageTip":{"enable":true,"day":60},"copyright":{"enable":false,"limitCount":10,"languages":{"author":" 作者：One","link":" 链接：","source":" 来源：One","info":" 提示：著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处并保留原文链接。"}},"lightbox":"fancybox","rightMenuEnable":true,"lazyload":{"enable":true,"error":"/img/404.svg"},"isFriendLinksInFooter":true,"loadingBox":true,"loadProgressBar":true,"progress_bar":true,"navMusicEnable":false,"helloText":["✍️ 独立博客作者","🧰 Git 即数据库","☁️ EdgeOne 玩家","🧩 文档库爱好者","📘 WonderShine","🚀 发文即可见","🔍 喜欢折腾架构","🤝 热爱分享交朋友"],"profileStyle":"default","enable":true,"keyboard":true,"date_suffix":{"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前","month":"个月前"},"Snackbar":{"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#f2b94b","position":"top-center"},"translate":{"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"轉為繁體","rightMenuMsgToSimplifiedChinese":"转为简体"},"prism":{"enable":true,"enable_title":true,"enable_hr":true,"enable_line":true,"enable_copy":true,"enable_expander":true,"prism_limit":330,"enable_height_limit":false},"search":{"engine":"meilisearch","algolia":{"appId":"","apiKey":"","indexName":""},"meilisearch":{"host":"https://oneblogv2.onedayxyy.cn/__oneblog_search","apiKey":"","indexName":"site"},"hits":{"per_page":6},"languages":{"input_placeholder":"输入关键词后按下回车查找","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},"source":{"power":{"powerLink":"/","showNum":3},"links":{"linksUrl":"/friends","dataUrl":"/data/friends.json","linksNum":3},"jQuery":"/libs/jquery/jquery-3.7.1.min.js","justifiedGallery":{"js":"/libs/justified-gallery/fjGallery.min.js","css":"/libs/justified-gallery/fjGallery.css"},"fancybox":{"js":"/libs/fancybox/jquery.fancybox.min.js","css":"/dist/css/fancybox.04f0593becf89c7f.css"},"comments":{"lazyload":true,"textarea":"el-textarea__inner"},"post":{"dynamicBackground":true},"tool":{"switch":false},"postAi":{"enabled":false,"gptName":"本地","modeName":"local","switchBtn":false,"btnLink":"","Referers":"https://xx.xx/","basicWordCount":1000,"randomNum":3},"twikoo":{"js":"/libs/twikoo/twikoo.all.min.js","twikooUrl":""},"footer":{"default_enable":true},"about":{"rewardList":[],"rewardAmount":0}}};var ASTRO_ARTICLES="/_wondershine/articles/zh-CN.json";var meting_api="";var innerHeight=window.innerHeight;</script><script defer src="/libs/jquery/jquery-3.7.1.min.js"></script><script defer src="/js/utils.js"></script><script>(function(){const colorScheme = "system";
+
+    window.saveToLocal={set(key,value,ttl){if(!ttl)return;try{localStorage.setItem(key,JSON.stringify({value,expiry:Date.now()+ttl*86400000}))}catch{}},get(key){try{const item=JSON.parse(localStorage.getItem(key)||'null');if(!item)return;if(item.expiry<Date.now()){localStorage.removeItem(key);return}return item.value}catch{return undefined}}};
+    const scriptRequests=new Map();
+    window.getScript=url=>{if(!scriptRequests.has(url))scriptRequests.set(url,new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url;script.onload=resolve;script.onerror=error=>{scriptRequests.delete(url);reject(error)};document.head.append(script)}));return scriptRequests.get(url)};
+    window.getCSS=(url,id)=>new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href=url;link.dataset.siteVendor='';if(id)link.id=id;link.onload=resolve;link.onerror=reject;document.head.append(link)});
+    window.activateDarkMode=()=>{document.documentElement.dataset.theme='dark';document.documentElement.classList.add('color-scheme-dark');window.wjx?.initThemeColor()};
+    window.activateLightMode=()=>{document.documentElement.dataset.theme='light';document.documentElement.classList.remove('color-scheme-dark');window.wjx?.initThemeColor()};
+    const stored=saveToLocal.get('theme');const media=matchMedia('(prefers-color-scheme:dark)');
+    const followsSystem=()=>{try{return localStorage.getItem('site-theme-system')==='true'||!saveToLocal.get('theme')&&colorScheme==='system'}catch{return colorScheme==='system'}};
+    const initial=followsSystem()?(media.matches?'dark':'light'):(stored||colorScheme);
+    initial==='dark'?activateDarkMode():activateLightMode();
+    media.addEventListener('change',event=>{if(followsSystem())event.matches?activateDarkMode():activateLightMode()});
+    if(saveToLocal.get('aside-status')==='hide')document.documentElement.classList.add('hide-aside');
+    window.preloader={initLoading(){document.getElementById('loading-box')?.classList.remove('loaded')},endLoading(){document.getElementById('loading-box')?.classList.add('loaded')}};
+  })();</script><script defer data-pace-options="{&quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}" src="/libs/pace/pace.min.js"></script><link rel="stylesheet" href="/_astro/SiteLayout.BEdZrGv0.css"><link rel="stylesheet" href="/_astro/_..DNCdLyN2.css"><script type="module" src="/_astro/page.1ZZH2G_5.js"></script><script>(function(){try{var n=parseInt(localStorage.getItem('ob-col-nav')||'',10);var t=parseInt(localStorage.getItem('ob-col-toc')||'',10);var r=document.documentElement;if(n>=180&&n<=480)r.style.setProperty('--ob-col-nav',n+'px');if(t>=180&&t<=480)r.style.setProperty('--ob-col-toc',t+'px');r.style.setProperty('overflow-anchor','none');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){r.style.removeProperty('overflow-anchor')},1200)},{once:true});}catch(e){}})();</script><script>(function(){try{var s=document.createElement('style');s.id='ob-feed-pin-boot';s.textContent='#recent-posts:not([data-ob-feed-ready])>.recent-post-item{visibility:hidden!important}';document.documentElement.appendChild(s);function ready(h){if(!h||h.getAttribute('data-ob-feed-ready')==='1')return;h.setAttribute('data-ob-feed-ready','1');var b=document.getElementById('ob-feed-pin-boot');if(b)b.remove();}function pin(){var h=document.querySelector('#recent-posts');if(!h)return false;var cards=h.querySelectorAll(':scope>.recent-post-item.pinned-post-item');if(cards.length){var a=h.querySelector('.oneblog-section-title')||h.querySelector('#category-bar');var list=[].slice.call(cards).reverse();for(var i=0;i<list.length;i++){if(a)a.insertAdjacentElement('afterend',list[i]);else h.insertBefore(list[i],h.firstChild);}}if(h.querySelector(':scope>.recent-post-item')){ready(h);return true;}return false;}if(pin())return;var mo=new MutationObserver(function(){if(pin())mo.disconnect();});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();ready(document.querySelector('#recent-posts'));},800);}catch(e){}})();</script><style>[data-astro-transition-scope="astro-gabspfwm-1"] { view-transition-name: astro-gabspfwm-1; }@layer astro { ::view-transition-old(astro-gabspfwm-1) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-gabspfwm-1) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-gabspfwm-1) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-gabspfwm-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-gabspfwm-1"] { animation: none; mix-blend-mode: normal; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-gabspfwm-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-gabspfwm-1"] { animation: none; mix-blend-mode: normal; }</style></head><body><div data-astro-transition-persist="navigation-loading" data-astro-transition-scope="astro-gabspfwm-1" id="loading-box" role="status" aria-label="页面加载中"><div class="loading-bg"><picture class="responsive-image" style="display:contents" data-original="/img/logo.webp"><source type="image/avif" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.avif 96w, /_images/e1e341360cb3a117ee1e0e4f-240.avif 240w, /_images/e1e341360cb3a117ee1e0e4f-480.avif 480w, /_images/e1e341360cb3a117ee1e0e4f-512.avif 512w" sizes="100px"><source type="image/webp" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="100px"><img class="loading-img" fetchpriority="high" src="/_images/e1e341360cb3a117ee1e0e4f-512.webp" alt width="512" height="512" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="100px" loading="eager" decoding="async" data-original="/img/logo.webp"></picture><div class="loading-image-dot"></div></div></div><noscript><style>#loading-box{display:none!important}</style></noscript><div id="an_music_bg"></div><div id="body-wrap" class="post" data-type="post" data-language="zh-CN"><header class="not-top-img" id="page-header"><nav class="show" id="nav" aria-label="导航"><div id="nav-group"><div id="blog_name"><div class="back-home-button" role="group" aria-label="快捷导航" tabindex="0"><i class="nav-icon back-home-button-icon icon-apps-fill" style="font-size:1rem" aria-hidden="true"></i><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">导航</div><div class="back-menu-list"><a class="back-menu-item nav-item" href="/"><img class="back-menu-item-icon" src="/img/avatar.webp" loading="lazy" alt=""><span class="back-menu-item-text">首页</span></a><a class="back-menu-item nav-item" href="/collections/"><i class="icon-folder" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">文档</span></a><a class="back-menu-item nav-item" href="/topics/"><i class="icon-cube" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">专题</span></a><a class="back-menu-item nav-item" href="/threads/"><i class="icon-star" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">娱乐</span></a><a class="back-menu-item nav-item" href="/timeline/"><i class="icon-list-ul" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">归档</span></a><a class="back-menu-item nav-item" href="/about/"><i class="icon-circle-info" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">关于</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">精选</div><div class="back-menu-list"><a class="back-menu-item nav-item" href="/collections/oneblog-v2-handbook/architecture-highlights/"><i class="icon-lightbulb" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">架构特色</span></a><a class="back-menu-item nav-item" href="/collections/oneblog-v2-handbook/oneblog-intro/"><i class="icon-book-open" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">OneBlog 介绍</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">工具</div><div class="back-menu-list"><a class="back-menu-item nav-item" href="/dashboard/"><i class="icon-dashboard" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">写作后台</span></a><a class="back-menu-item nav-item" href="/timeline/"><i class="icon-clock" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">时间线</span></a><a class="back-menu-item nav-item" href="/equipment/"><i class="icon-artstation" style="font-size:.9em" aria-hidden="true"></i><span class="back-menu-item-text">我的装备</span></a></div></div></div></div><a href="/" id="site-name" class="nav-item icon-home" title="返回博客主页"><span>One</span></a></div><div id="page-name-mask"><div id="page-name"><button id="page-name-text" class="nav-item" type="button" onclick="btf.scrollToDest(0,500)">轻量博客后台选型评估</button></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page nav-item" href="/"><span>首页</span></a></div><div class="menus_item"><button class="site-page nav-item"><span>文档</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/"><i class="icon-screen" style="font-size:.9em" aria-hidden="true"></i><span>运维</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-file-lines" style="font-size:.9em" aria-hidden="true"></i><span>前端</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-keyboard" style="font-size:.9em" aria-hidden="true"></i><span>编程</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/qi-ta/"><i class="icon-shapes" style="font-size:.9em" aria-hidden="true"></i><span>黑客</span></a></div></div></div><div class="menus_item"><button class="site-page nav-item"><span>专题</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/topics/"><i class="icon-lightbulb" style="font-size:.9em" aria-hidden="true"></i><span>AI</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/"><i class="icon-book" style="font-size:.9em" aria-hidden="true"></i><span>OneBlog</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-book-open" style="font-size:.9em" aria-hidden="true"></i><span>博客</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/"><i class="icon-github" style="font-size:.9em" aria-hidden="true"></i><span>开源项目</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/qi-ta/"><i class="icon-inbox" style="font-size:.9em" aria-hidden="true"></i><span>NAS</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-file-lines" style="font-size:.9em" aria-hidden="true"></i><span>脚本</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-list-ul" style="font-size:.9em" aria-hidden="true"></i><span>面试题</span></a></div></div></div><div class="menus_item"><button class="site-page nav-item"><span>娱乐</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-images" style="font-size:.9em" aria-hidden="true"></i><span>相册</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-dianying" style="font-size:.9em" aria-hidden="true"></i><span>电影</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-music" style="font-size:.9em" aria-hidden="true"></i><span>音乐</span></a></div></div></div><div class="menus_item"><button class="site-page nav-item"><span>心路</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-hand-heart-fill" style="font-size:.9em" aria-hidden="true"></i><span>懂得</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-dove" style="font-size:.9em" aria-hidden="true"></i><span>宁静致远</span></a></div></div></div><div class="menus_item"><button class="site-page nav-item"><span>归档</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/tags/"><i class="icon-tags" style="font-size:.9em" aria-hidden="true"></i><span>标签页</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/"><i class="icon-folder-open" style="font-size:.9em" aria-hidden="true"></i><span>分类页</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-box-archive" style="font-size:.9em" aria-hidden="true"></i><span>归档页</span></a></div></div></div><div class="menus_item"><button class="site-page nav-item"><span>关于</span></button><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-user" style="font-size:.9em" aria-hidden="true"></i><span>关于我</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-house-chimney" style="font-size:.9em" aria-hidden="true"></i><span>关于本站</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/"><i class="icon-history" style="font-size:.9em" aria-hidden="true"></i><span>迭代记录</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-thumbs-up" style="font-size:.9em" aria-hidden="true"></i><span>致谢名单</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/friends/"><i class="icon-link" style="font-size:.9em" aria-hidden="true"></i><span>友链</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/friends/"><i class="icon-fish" style="font-size:.9em" aria-hidden="true"></i><span>鱼塘</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/rss.xml"><i class="icon-rss" style="font-size:.9em" aria-hidden="true"></i><span>RSS 订阅</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-message" style="font-size:.9em" aria-hidden="true"></i><span>留言区</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-logo-moment" style="font-size:.9em" aria-hidden="true"></i><span>朋友圈</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/"><i class="icon-apps-fill" style="font-size:.9em" aria-hidden="true"></i><span>网站导航</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-clock" style="font-size:.9em" aria-hidden="true"></i><span>时间轴</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/equipment/"><i class="icon-artstation" style="font-size:.9em" aria-hidden="true"></i><span>我的装备</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/equipment/"><i class="icon-gear" style="font-size:.9em" aria-hidden="true"></i><span>常用工具</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/shui-wen/"><i class="icon-plant-fill" style="font-size:.9em" aria-hidden="true"></i><span>生活相关</span></a></div></div></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><button class="site-page nav-item" onclick="toRandomPost()" aria-label="随机文章" title="随机文章"><i class="nav-icon icon-dice" aria-hidden="true"></i></button></div><div class="nav-button" id="darkmode_button"><button class="site-page console_switchbutton nav-item" onclick="navFn.switchDarkMode()" aria-label="切换模式 - 日夜交替，黑白互换。" title="切换模式 - 日夜交替，黑白互换。"><i class="nav-icon icon-moon-clear-fill" style="font-size:1rem" aria-hidden="true"></i></button></div><div class="nav-button" id="search-button"><button class="site-page social-icon search nav-item" accesskey="s" title="搜索🔍" aria-label="站内搜索" aria-haspopup="dialog" aria-controls="site-search"><i class="nav-icon icon-search--line" aria-hidden="true"></i></button></div><div class="nav-button" id="nav-console"><button class="site-page console_switchbutton nav-item" aria-haspopup="dialog" aria-controls="console" onclick="wjx.showConsole(this)" aria-label="显示中控台" title="显示中控台"><i class="nav-icon icon-dashboard" aria-hidden="true"></i></button></div><div class="nav-button" id="nav-totop"><button class="totopbtn nav-item" onclick="btf.scrollToDest(0,500)" aria-label="返回顶部" title="返回顶部"><i class="nav-icon icon-arrow-up" aria-hidden="true"></i><span id="percent">0</span></button></div><div id="toggle-menu"><button class="site-page nav-item" aria-label="导航" aria-haspopup="dialog" aria-controls="sidebar-menus" aria-expanded="false"><i class="nav-icon icon-bars" aria-hidden="true"></i></button></div></div></div></nav></header><main class="layout right-aside collection-layout" id="content-inner"><div id="post" style="order:0"><div class="collection-breadcrumb"><a href="/collections/">合集</a><span class="separator">/</span><a href="/collections/oneblog-v2-handbook/">OneBlog-v2 手册</a></div><h1 class="post-title" id="post-title">轻量博客后台选型评估</h1><div class="post-meta"><span class="collection-meta-items"><span class="post-meta-date"><i class="icon-calendar-days post-meta-icon"></i><time datetime="2026-12-31" title="2026-12-31">2026/12/31</time></span><span class="post-meta-date"><i class="icon-pencil post-meta-icon" title="最后更新时间"></i><time datetime="2026-12-31" title="2026-12-31">2026/12/31</time></span><span class="collection-meta-item"><i class="icon-file-word post-meta-icon" title="字数"></i><span class="word-count">2483</span></span><span class="collection-meta-item"><i class="icon-clock post-meta-icon" title="阅读耗时"></i><span>13 分钟</span></span><span class="post-meta-pv" title="热度"><i class="icon-fire post-meta-icon"></i><span id="twikoo_visitors">—</span></span></span></div><div class="page-content"><article class="post-content line-numbers" id="article-container" data-pagefind-body><h2 id="jie-lun-zhai-yao">结论摘要</h2>
+<ul>
+<li><strong>不要整 Nuxt 框架</strong>；w3c 说的「复制 Nuxt UI」= 抄几段样式，不是上 Nuxt。</li>
+<li><strong>本地 Hugo OneBlog 后台（PrimeEdge Admin / <code>oneblog-admin</code>）不能直接套用到 OneBlog-v2</strong>，内容路径、配置格式、发布模型都绑在 Hugo Teek 上；可复用交互与编辑器经验，不可整仓迁入。</li>
+<li><strong>推荐主路线</strong>：在现有 <code>/dashboard/</code> + Cloud Functions 写 Git 管线上，用 <strong>Tailwind（+ Headless UI / Tailwind Admin 模板）</strong> 重做轻量 SPA；接入成熟 Markdown 编辑器；扩展「文章 / 文档库 / 站点配置」三类 API。</li>
+<li><strong>动态更新</strong>要拆开看：内容写 CNB 可以近实时；<strong>主题级全量配置要进前台可见</strong>，在「纯静态 SSG」模式下仍可能要一次轻量发布或走 on-demand/live 读路径，否则「后台改完立刻全站变」做不到。</li>
+</ul>
+<p>本文只做评估，不落地实现。</p>
+<hr>
+<h2 id="1-xu-qiu-chai-jie">1. 需求拆解</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>验收口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>博客主题相关配置可在后台完成，并尽量动态更新</td>
+<td>能改 <code>config.toml</code> / <code>data.toml</code>（及必要的主题开关），保存后读者侧可见，尽量不依赖整站 <code>makers deploy</code></td>
+</tr>
+<tr>
+<td>R2</td>
+<td>支持编辑博客文章、文档库文章；Markdown 体验要好</td>
+<td><code>content/articles/*</code>、<code>content/collections/**</code> 可 CRUD；编辑器需预览、快捷键、常用工具栏，不是裸 <code>&lt;textarea&gt;</code></td>
+</tr>
+<tr>
+<td>R3</td>
+<td>后台尽量轻量</td>
+<td>不引入 Nuxt / 重量级全栈 CMS；UI 用 Tailwind 体系或抄组件 CSS；与 WonderShine 主题仓解耦</td>
+</tr>
+</tbody>
+</table>
+<p>隐含约束（与 w3c-yyds / 本仓现状一致）：</p>
+<ul>
+<li><strong>Git 即数据库</strong>：权威源是 CNB 上的 Markdown / TOML，不另起业务库。</li>
+<li><strong>主题层少动</strong>：WonderShine 负责渲染；后台只负责内容与配置的读写接线。</li>
+<li><strong>EdgeOne 构建额度紧</strong>：后台保存不应触发「整站主题重建」。</li>
+</ul>
+<hr>
+<h2 id="2-w3c-fa-yan-ru-he-li-jie">2. w3c 发言如何理解</h2>
+<p>原文要点：</p>
+<ol>
+<li>他用的是 <strong>Nuxt UI 的若干段 CSS</strong>，不是 Nuxt 框架；上 Nuxt 会偏重。</li>
+<li><strong>Tailwind CSS + Headless UI</strong> 能覆盖后台常用控件。</li>
+<li>给 AI 一个名字即可：<a href="https://tailwind-admin.com">Tailwind Admin</a>（React / Vue / Angular 等多版本的 Tailwind 后台模板），挑一套皮肤开做。</li>
+</ol>
+<p>对 OneBlog-v2 的含义：</p>
+<ul>
+<li>后台可以是 <strong>独立静态 SPA</strong>（挂在 <code>/dashboard/</code>），样式走 Tailwind Admin / 自抄 Nuxt UI 片段。</li>
+<li>业务逻辑继续走现有 <strong>Cloud Functions → isomorphic-git → CNB</strong>，不必为了后台再挂一套 Node 框架。</li>
+</ul>
+<p>参考链接：</p>
+<ul>
+<li><a href="https://tailwindcss.com/">Tailwind CSS</a></li>
+<li><a href="https://headlessui.com/">Headless UI</a></li>
+<li><a href="https://tailwind-admin.com">Tailwind Admin</a></li>
+</ul>
+<hr>
+<h2 id="3-xian-zhuang-pan-dian">3. 现状盘点</h2>
+<h3 id="3-1-oneblog-v2-xian-you-dashboard">3.1 OneBlog-v2 现有 <code>/dashboard/</code></h3>
+<p>已有能力：</p>
+<ul>
+<li>登录（<code>ADMIN_PASSWORD</code> + JWT Cookie）</li>
+<li>文章列表 / 新建 / 编辑 / 删除 → <code>POST/GET/DELETE /api/admin/posts</code> → 写 CNB <code>content/articles/</code></li>
+<li>少量站点字段 → <code>/api/admin/config</code>（站名、简介、作者、侧栏简介、头像）</li>
+<li>本地 <code>astro dev</code> 经 <code>integrations/local-dashboard.mjs</code> 代理 API</li>
+</ul>
+<p>明显缺口（相对 R1/R2）：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>现状</th>
+<th>缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown 编辑器</td>
+<td>纯 <code>&lt;textarea&gt;</code></td>
+<td>无预览、无工具栏、体验弱</td>
+</tr>
+<tr>
+<td>文档库</td>
+<td>未接</td>
+<td>无 <code>content/collections/**</code> CRUD</td>
+</tr>
+<tr>
+<td>主题配置面</td>
+<td>仅 5 个字段</td>
+<td>导航、友链、首屏壁纸、评论、侧栏 widgets、<code>data.toml</code> 大块配置均不可视化</td>
+</tr>
+<tr>
+<td>动态更新</td>
+<td>文章路径尝试 Blob/<code>publishSite</code>；配置改 TOML</td>
+<td>静态壳下主题 chrome 常需重建或 live 读才能「马上变」；额度问题已暴露</td>
+</tr>
+<tr>
+<td>UI 重量</td>
+<td>自写轻量 HTML/CSS</td>
+<td>轻，但完成度与观感不足</td>
+</tr>
+</tbody>
+</table>
+<p>结论：管线方向正确（轻、Git 写），产品完成度不够；<strong>宜增强，不宜推倒换框架。</strong></p>
+<h3 id="3-2-ben-de-oneblog-hou-tai-hugo-teek-private-oneblog-admin">3.2 本地 OneBlog 后台（<code>hugo-teek-private/oneblog-admin</code>）</h3>
+<p>生产域：<a href="https://oneblogadmin.onedayxyy.cn">oneblogadmin.onedayxyy.cn</a><br>
+技术栈：PrimeEdge Admin 适配；前端 <code>admin-frontend</code> 为 <strong>Vue 3 + Element Plus + md-editor-v3 + Vite</strong>；Functions 读写 <strong>同一 Hugo monorepo</strong>。</p>
+<p>已具备且接近 R1/R2 的部分：</p>
+<ul>
+<li>文章管理（<code>hugo-teek-site/content/posts/</code>）</li>
+<li>文档管理（<code>content/docs/</code> 树 + 编辑器）</li>
+<li>站点配置表单（壁纸、风格、主题色、评论、侧栏等 Teek params）</li>
+<li>Markdown 编辑器成熟（<code>md-editor-v3</code>）</li>
+<li>Git 提交模型清晰</li>
+</ul>
+<h3 id="3-3-ben-de-mdlive-d-mdlive">3.3 本地 MDLive（<code>D:\mdlive</code>）</h3>
+<p>更接近「极简 w3c 演示」：极轻 dashboard + Git 写 <code>blog/*.md</code> + 边缘 SSR。编辑器与配置面更弱，但架构纯度高。可作「写路径极简」参考，不宜当完整后台产品。</p>
+<hr>
+<h2 id="4-oneblog-hou-tai-neng-bu-neng-zhi-jie-yong">4. 「OneBlog 后台能不能直接用？」</h2>
+<p><strong>不能直接用。</strong> 可借鉴，不可开箱替换。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Hugo OneBlog Admin</th>
+<th>OneBlog-v2 需要的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内容路径</td>
+<td><code>hugo-teek-site/content/posts</code>、<code>docs</code></td>
+<td><code>content/articles</code>、<code>content/collections</code>、<code>threads</code>…</td>
+</tr>
+<tr>
+<td>Front matter</td>
+<td>Hugo / Teek 字段</td>
+<td>WonderShine TOML front matter（<code>layout</code>、<code>taxonomies</code>、<code>extra</code>…）</td>
+</tr>
+<tr>
+<td>站点配置</td>
+<td><code>user-configuration/*.toml</code>、<code>teek-plugins</code></td>
+<td><code>config.toml</code>、<code>data.toml</code>、主题 extra 段</td>
+</tr>
+<tr>
+<td>发布模型</td>
+<td>push → CNB CI → Hugo 构建 → COS/CDN</td>
+<td>希望少构建；文章走 Git +（可选）live/Blob；主题壳静态部署</td>
+</tr>
+<tr>
+<td>UI 依赖</td>
+<td>Element Plus 全家桶</td>
+<td>w3c 建议更轻的 Tailwind 路线</td>
+</tr>
+<tr>
+<td>部署形态</td>
+<td>独立 EO Pages 项目</td>
+<td>可继续挂在本站 <code>/dashboard/</code> 或子域，但 API 契约要重写</td>
+</tr>
+</tbody>
+</table>
+<p>若强行「直接用」：至少要做 <strong>内容适配层</strong>（路径映射、front matter 转换、配置 schema 重绑）+ <strong>发布链路重接</strong>。工作量接近「移植壳、重写芯」，收益不如在 v2 现有 dashboard 上长。</p>
+<p><strong>可复用资产（建议挑着用）：</strong></p>
+<ul>
+<li><code>md-editor-v3</code>（或同等）的编辑体验与快捷键习惯</li>
+<li>文档树 UI 交互</li>
+<li>登录 / JWT / 限流思路</li>
+<li>配置表单的信息架构（哪些开关该暴露）</li>
+</ul>
+<hr>
+<h2 id="5-fang-an-dui-bi">5. 方案对比</h2>
+<h3 id="fang-an-a-zeng-qiang-xian-you-dashboard-tui-jian">方案 A — 增强现有 <code>/dashboard/</code>（推荐）</h3>
+<p><strong>做法</strong>：保留 Cloud Functions 写 Git；用 Tailwind Admin（Vue 或 React 任选，<strong>优先 Vue 以贴近现有 oneblog-admin 编辑器经验</strong>，或纯静态 HTML + 少量子模块）重做界面；接入 Markdown 编辑器；扩展 API。</p>
+<p><strong>优点</strong></p>
+<ul>
+<li>最贴合「轻量」与现有仓库</li>
+<li>不引入 Nuxt / 第二套 CMS</li>
+<li>与 WonderShine 主题解耦最好</li>
+</ul>
+<p><strong>代价</strong></p>
+<ul>
+<li>配置表单要按 <code>config.toml</code> / <code>data.toml</code> 重新设计（不能抄 Teek 字段）</li>
+<li>「主题配置动态更新」要明确读路径策略（见第 6 节）</li>
+</ul>
+<p><strong>工作量（粗估）</strong>：小步可迭代；MVP（好编辑器 + 文章/文档库 + 核心配置）约中等。</p>
+<h3 id="fang-an-b-yi-zhi-oneblog-admin-ke-dao-wondershine-lu-jing">方案 B — 移植 oneblog-admin 壳到 WonderShine 路径</h3>
+<p><strong>做法</strong>：保留 Element Plus + md-editor-v3，换 API 与路径适配器。</p>
+<p><strong>优点</strong></p>
+<ul>
+<li>编辑器 / 文档树现成</li>
+<li>产品完成度起点高</li>
+</ul>
+<p><strong>代价</strong></p>
+<ul>
+<li>UI 偏重（相对 Tailwind Admin）</li>
+<li>适配层复杂，易带着 Hugo 心智债务</li>
+<li>与 w3c「别重」的建议略冲</li>
+</ul>
+<p><strong>适用</strong>：强依赖现有 OneBlog 后台操作习惯、能接受 Element Plus 体积时。</p>
+<h3 id="fang-an-c-wai-bu-git-cms-decap-tina-front-matter-cms-deng">方案 C — 外部 Git CMS（Decap / Tina / Front Matter CMS 等）</h3>
+<p><strong>优点</strong>：成熟编辑体验。<br>
+<strong>代价</strong>：托管与鉴权模型、CNB 私有仓、EdgeOne Functions 接线成本不低；「主题一切配置」往往覆盖不全；动态更新仍受站点渲染模式限制。<br>
+<strong>结论</strong>：非首选。</p>
+<h3 id="fang-an-d-shang-nuxt-wan-zheng-nuxt-ui-ying-yong-dang-hou-tai">方案 D — 上 Nuxt / 完整 Nuxt UI 应用当后台</h3>
+<p>与 w3c 明确反对的方向一致，<strong>排除</strong>。</p>
+<hr>
+<h2 id="6-dong-tai-geng-xin-ke-xing-xing-guan-jian">6. 「动态更新」可行性（关键）</h2>
+<p>需求里的「动态更新」容易和「免构建」绑死，需分层：</p>
+<table>
+<thead>
+<tr>
+<th>变更类型</th>
+<th>写到哪</th>
+<th>读者如何立刻看到</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文章 / 文档 Markdown</td>
+<td>CNB Git</td>
+<td>live API / Blob mirror / 边缘按需读 Git</td>
+<td>与现有 posts 写路径一致；勿每次 <code>makers deploy</code></td>
+</tr>
+<tr>
+<td>友链、部分 data</td>
+<td>Git JSON/TOML</td>
+<td>前台若运行时 fetch 则近实时；若烘焙进 HTML 则要重建或 purge</td>
+<td>设计时尽量「运行时读」</td>
+</tr>
+<tr>
+<td>导航、主题色、首屏开关等 chrome</td>
+<td><code>config.toml</code> / <code>data.toml</code></td>
+<td>静态 SSG 下通常要重建；或改为边缘读配置再渲染</td>
+<td><strong>这是 R1 最大坑</strong></td>
+</tr>
+<tr>
+<td>CSS/脚本/主题包本身</td>
+<td>仓库</td>
+<td>必须部署</td>
+<td>后台不应假装能热更主题包</td>
+</tr>
+</tbody>
+</table>
+<p>评估建议（实现阶段再选，此处只定原则）：</p>
+<ol>
+<li><strong>内容（R2）</strong>：坚持 Git 写 + 读路径免全站构建。</li>
+<li><strong>配置（R1）</strong>：区分「可运行时生效的配置」与「必须进构建的配置」；后台只把前者做成「保存即生效」，后者标明「需发布站点」。</li>
+<li><strong>不要为了动态更新再绕一层慢 Blob</strong>（w3c 已提醒）；优先 CNB raw / Contents API 或已有 live 镜像策略。</li>
+</ol>
+<p>当前卡住线上发布的 <strong>EdgeOne 月构建时长额度</strong>，进一步说明：后台设计必须默认「保存 ≠ deploy」。</p>
+<hr>
+<h2 id="7-markdown-bian-ji-qi-hou-xuan-qing-liang-xiang">7. Markdown 编辑器候选（轻量向）</h2>
+<table>
+<thead>
+<tr>
+<th>编辑器</th>
+<th>形态</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>md-editor-v3</strong></td>
+<td>Vue</td>
+<td>OneBlog 后台已在用，体验成熟；若方案 A 选 Vue 可直接复用习惯</td>
+</tr>
+<tr>
+<td><strong>Vditor</strong></td>
+<td>框架无关</td>
+<td>功能全，体积中等</td>
+</tr>
+<tr>
+<td><strong>ByteMD</strong></td>
+<td>React/Vue</td>
+<td>相对轻，插件化</td>
+</tr>
+<tr>
+<td><strong>Milkdown</strong></td>
+<td>现代化</td>
+<td>可玩性高，接入成本略高</td>
+</tr>
+<tr>
+<td>继续 textarea</td>
+<td>—</td>
+<td>不满足 R2</td>
+</tr>
+</tbody>
+</table>
+<p>推荐：方案 A 若 Vue → <code>md-editor-v3</code>；若坚持极简无框架 SPA → <code>Vditor</code>。</p>
+<hr>
+<h2 id="8-tui-jian-luo-de-lu-xian-jin-gui-hua">8. 推荐落地路线（仅规划）</h2>
+<p>分三期，避免一次做重：</p>
+<p><strong>Phase 0 — 定契约</strong></p>
+<ul>
+<li>冻结内容路径与 front matter schema（文章 / 文档库）</li>
+<li>列出「可热更新配置」白名单 vs 「需部署配置」黑名单</li>
+</ul>
+<p><strong>Phase 1 — MVP（优先满足 R2 + 部分 R1）</strong></p>
+<ul>
+<li>Tailwind Admin 皮肤重做 <code>/dashboard/</code></li>
+<li>接入 Markdown 编辑器</li>
+<li>API：文章 CRUD（已有）+ <strong>文档库 CRUD（新增）</strong></li>
+<li>站点配置：从 5 字段扩到高频项（导航、首屏文案/壁纸列表、友链入口等）</li>
+</ul>
+<p><strong>Phase 2 — 配置面与动态更新</strong></p>
+<ul>
+<li><code>data.toml</code> / 主题 extra 的分组表单</li>
+<li>读路径：内容与白名单配置走 live；减少 deploy</li>
+<li>媒体上传（可后置）</li>
+</ul>
+<p><strong>明确不做（初期）</strong></p>
+<ul>
+<li>Nuxt 框架、完整 WordPress 式 CMS、主题源码在线编辑、多租户</li>
+</ul>
+<hr>
+<h2 id="9-zong-fen-yu-jian-yi">9. 总分与建议</h2>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>轻量</th>
+<th>贴合 R1/R2</th>
+<th>复用本地 OneBlog Admin</th>
+<th>风险</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. 增强现有 dashboard + Tailwind</td>
+<td>★★★★★</td>
+<td>★★★★</td>
+<td>经验级</td>
+<td>配置热更需设计</td>
+<td><strong>首选</strong></td>
+</tr>
+<tr>
+<td>B. 移植 oneblog-admin</td>
+<td>★★☆</td>
+<td>★★★★☆</td>
+<td>★★★★</td>
+<td>适配债务、偏重</td>
+<td>备选</td>
+</tr>
+<tr>
+<td>C. 外部 Git CMS</td>
+<td>★★★</td>
+<td>★★☆</td>
+<td>★</td>
+<td>接线与覆盖面</td>
+<td>不优先</td>
+</tr>
+<tr>
+<td>D. Nuxt 全框架后台</td>
+<td>★</td>
+<td>★★★</td>
+<td>★</td>
+<td>过重</td>
+<td>排除</td>
+</tr>
+<tr>
+<td>直接沿用 Hugo Admin</td>
+<td>★★</td>
+<td>★</td>
+<td>★★★★★（仅 Hugo）</td>
+<td>路径/模型不匹配</td>
+<td><strong>不可直接用</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话建议：</strong><br>
+听 w3c 的——用 Tailwind Admin 思路做轻 UI；听架构的——继续 Git 写、少构建；听现状的——<strong>进化 OneBlog-v2 自有 <code>/dashboard/</code>，把 OneBlog（Hugo）后台当功能与编辑器的参考实现，而不是安装包。</strong></p>
+<hr>
+<h2 id="10-can-kao">10. 参考</h2>
+<ul>
+<li>本仓现有后台：<code>/dashboard/</code>、<code>cloud-functions/api/admin/*</code>、<code>integrations/local-dashboard.mjs</code></li>
+<li>本仓架构说明：文档库《架构特色》、<code>docs/architecture-highlights.md</code></li>
+<li>差距原文：文档库《OneBlog-v2相比w3c-yyds机构存在的不足》</li>
+<li>本地 Hugo 后台：<code>D:\hugo-teek-private\oneblog-admin</code>、<code>admin-frontend</code>（生产：oneblogadmin.onedayxyy.cn）</li>
+<li>本地 MDLive：<code>D:\mdlive</code></li>
+<li>Tailwind Admin：https://tailwind-admin.com</li>
+<li>Headless UI：https://headlessui.com</li>
+<li>Tailwind CSS：https://tailwindcss.com</li>
+</ul>
+</article><div class="article-copyright-block"><div class="post-copyright"><div class="post-copyright__author_group"><a class="post-copyright__author_img" aria-label="One" href="/about/"><picture class="responsive-image" style="display:contents" data-original="/img/logo.webp"><source type="image/avif" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.avif 96w, /_images/e1e341360cb3a117ee1e0e4f-240.avif 240w, /_images/e1e341360cb3a117ee1e0e4f-480.avif 480w, /_images/e1e341360cb3a117ee1e0e4f-512.avif 512w" sizes="auto, (max-width: 768px) 100vw, 800px"><source type="image/webp" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, (max-width: 768px) 100vw, 800px"><img class="post-copyright__author_img_back" src="/_images/e1e341360cb3a117ee1e0e4f-512.webp" alt width="512" height="512" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, (max-width: 768px) 100vw, 800px" loading="lazy" decoding="async" data-original="/img/logo.webp"></picture></a><div class="post-copyright__author_name">One</div><div class="post-copyright__author_desc">WonderShine Astro × Git 即数据库 · 发文即可见</div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"><div class="reward-link mode"><a class="reward-link-button" href="/subscribe/"><i class="icon-plant-fill"></i>订阅</a></div></div><div class="shareRight"><div class="copyright-link mobile"><div class="copyright-qrcode"><button type="button" class="copyright-button" aria-label="使用手机访问这篇文章"><i class="icon-qrcode"></i></button><div class="copyright-main"><div class="copyright-main-all"><div id="qrcode"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="copyright-link copyurl"><button class="copyright-button" id="post-share-url" onclick="btf.copyPageUrl()" title="复制链接"><i class="icon-link"></i></button></div></div></div></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/jia-gou/"><span class="tags-punctuation">架构</span><span class="tagsPageCount">3</span></a><a class="post-meta__tags" href="/tags/hou-tai/"><span class="tags-punctuation">后台</span><span class="tagsPageCount">1</span></a><a class="post-meta__tags" href="/tags/oneblog-v2/"><span class="tags-punctuation">OneBlog-v2</span><span class="tagsPageCount">4</span></a><a class="post-meta__tags" href="/tags/ping-gu/"><span class="tags-punctuation">评估</span><span class="tagsPageCount">1</span></a></div></div></div><link rel="stylesheet" href="/css/post-copyright-one.5195ff781dc9e8c0.css"></div><hr><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="icon-chat--fill"></i> <span>评论</span></div><div class="comment-randomInfo"><a href="/privacy">隐私政策</a></div><div class="comment-tips" id="comment-tips"><span>你无需删除空行，直接评论以获取最佳展示效果</span></div></div><p>暂时无法加载评论</p></div></div></div><aside class="aside-content left-content" id="collection-aside" style="order:-1"><div class="sticky_layout"><div class="card-widget wjx-right-widget card-collection-tree" id="card-collection-tree"><div class="card-content"><a href="/collections/oneblog-v2-handbook/"><div class="item-headline"><i class="icon-book-open"></i><span>OneBlog-v2 手册</span></div></a><div class="collection-tree"><ul class="nav-tree"><li class="tree-item nav-page current"><a href="/collections/oneblog-v2-handbook/admin-backend-eval/" class="tree-link" aria-current="page"><i class="tree-icon icon icon-book"></i><span class="nav-title">轻量博客后台选型评估</span></a></li><li class="tree-item nav-page"><a href="/collections/oneblog-v2-handbook/why-personal-blog/" class="tree-link"><i class="tree-icon icon icon-book"></i><span class="nav-title">为什么要做个人独立博客</span></a></li><li class="tree-item nav-page"><a href="/collections/oneblog-v2-handbook/architecture-highlights/" class="tree-link"><i class="tree-icon icon icon-book"></i><span class="nav-title">OneBlog-v2 架构特色：Git 即数据库 × 免配额可读 × 发文即可见</span></a></li><li class="tree-item nav-page"><a href="/collections/oneblog-v2-handbook/vs-w3c-yyds/" class="tree-link"><i class="tree-icon icon icon-book"></i><span class="nav-title">OneBlog-v2相比w3c-yyds机构存在的不足</span></a></li><li class="tree-item nav-page"><a href="/collections/oneblog-v2-handbook/oneblog-intro/" class="tree-link"><i class="tree-icon icon icon-book"></i><span class="nav-title">OneBlog~一个简约、唯美、丝滑且强大的文档库 + 博客二合一的个人独立博客</span></a></li></ul></div></div></div></div></aside><aside class="aside-content" id="aside-content"><script>window.isTagsRandomColor=true;</script><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"></div></div><script>window.isTagsRandomColor=true;</script></div></aside></main><script type="module">var e;document.addEventListener(`astro:page-load`,()=>{e!==document.body&&(e=document.body,document.querySelectorAll(`[data-collection-folder]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-expanded`)!==`true`;e.setAttribute(`aria-expanded`,String(t)),e.classList.toggle(`expanded`,t),e.querySelector(`.tree-icon`)?.classList.toggle(`expanded`,t),e.nextElementSibling?.classList.toggle(`expanded`,t),e.closest(`.tree-folder`)?.classList.toggle(`expanded`,t)})}))});</script><script>
+      // The initial document can reveal its content before the footer widgets load.
+      if (document.readyState === 'loading') {
+        const box = document.getElementById('loading-box');
+        box?.classList.add('loaded', 'initial-load-complete');
+        document.addEventListener('astro:before-preparation', () => box?.classList.remove('initial-load-complete'), {once:true});
+      }
+    </script><footer id="footer"><div id="wjx-footer-bar"><div class="footer-logo">One</div><div class="footer-bar-description">WonderShine Astro × Git 即数据库 · 发文即可见</div><a class="footer-bar-link" href="/about/">关于</a></div><div id="footer_deal"><a class="deal_link" href="mailto:hello@onedayxyy.cn" title="邮箱" target="_blank" rel="external nofollow noopener noreferrer"><i class="icon-envelope"></i></a><a class="deal_link" href="https://cnb.cool/onedayxyy/OneBlog-v2" title="CNB" target="_blank" rel="external nofollow noopener noreferrer"><i class="icon-gitlab"></i></a><picture class="footer_mini_logo" style="border-radius:500px;overflow:hidden;flex-shrink:0" data-original="/img/logo.webp"><source type="image/avif" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.avif 96w, /_images/e1e341360cb3a117ee1e0e4f-240.avif 240w, /_images/e1e341360cb3a117ee1e0e4f-480.avif 480w, /_images/e1e341360cb3a117ee1e0e4f-512.avif 512w" sizes="auto, 50px"><source type="image/webp" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, 50px"><img style="border-radius:500px" onclick="btf.scrollToDest(0,500)" src="/_images/e1e341360cb3a117ee1e0e4f-96.webp" alt="返回顶部" width="50" height="50" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, 50px" loading="lazy" decoding="async" data-original="/img/logo.webp"></picture><a class="deal_link" href="https://github.com/iWangJiaxiang/WonderShine" title="GitHub" target="_blank" rel="external nofollow noopener noreferrer"><i class="icon-github"></i></a><a class="deal_link" href="/dashboard/" title="写作后台" target="_blank" rel="external nofollow noopener noreferrer"><i class="icon-dashboard"></i></a></div><div id="wjx-footer"><div class="footer-group"><h3 class="footer-title">文库</h3><div class="footer-links"><a class="footer-item" href="/articles/" target="_self">全部文章</a><a class="footer-item" href="/collections/" target="_self">文档库</a><a class="footer-item" href="/categories/" target="_self">分类列表</a><a class="footer-item" href="/tags/" target="_self">标签列表</a><a class="footer-item" href="/timeline/" target="_self">时间线</a></div></div><div class="footer-group"><h3 class="footer-title">专栏</h3><div class="footer-links"><a class="footer-item" href="/categories/技术/" target="_self">技术</a><a class="footer-item" href="/categories/架构/" target="_self">架构</a><a class="footer-item" href="/categories/水文/" target="_self">水文</a></div></div><div class="footer-group"><h3 class="footer-title">精选</h3><div class="footer-links"><a class="footer-item" href="/collections/oneblog-v2-handbook/architecture-highlights/" target="_self">架构特色</a><a class="footer-item" href="/collections/oneblog-v2-handbook/oneblog-intro/" target="_self">OneBlog 介绍</a></div></div><div class="footer-group"><h3 class="footer-title">导航</h3><div class="footer-links"><a class="footer-item" href="/" target="_self">首页</a><a class="footer-item" href="/threads/" target="_self">动态</a><a class="footer-item" href="/friends/" target="_self">朋友</a><a class="footer-item" href="/about/" target="_self">关于</a><a class="footer-item" href="/equipment/" target="_self">装备</a><a class="footer-item" href="/subscribe/" target="_self">订阅</a><a class="footer-item" href="/dashboard/" target="_self">写作后台</a></div></div><div class="footer-group"><h3 class="footer-title">协议</h3><div class="footer-links"><a class="footer-item" href="https://github.com/iWangJiaxiang/WonderShine" target="_blank" rel="noopener">WonderShine</a><a class="footer-item" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a></div></div><div class="footer-group"><div class="footer-title-group"><h3 class="footer-title">友链</h3><button class="random-friends-btn" id="footer-random-friends-btn" onclick="wjx.addFriendLinksInFooter()" title="换一批友情链接"><i class="icon-arrow-rotate-right" style="font-size:16px"></i></button></div><div class="footer-links" id="friend-links-in-footer"></div></div></div><div id="footer-bar" style="padding-block: 1rem"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright-group">© <span class="inline-word" id="copyright-info">2024 - 2027</span>&nbsp;By&nbsp;<a class="footer-bar-link" href="/"><picture class="responsive-image" style="display:contents" data-original="/img/logo.webp"><source type="image/avif" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.avif 96w, /_images/e1e341360cb3a117ee1e0e4f-240.avif 240w, /_images/e1e341360cb3a117ee1e0e4f-480.avif 480w, /_images/e1e341360cb3a117ee1e0e4f-512.avif 512w" sizes="auto, 20px"><source type="image/webp" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, 20px"><img id="copyright-logo" src="/_images/e1e341360cb3a117ee1e0e4f-96.webp" alt width="20" height="20" srcset="/_images/e1e341360cb3a117ee1e0e4f-96.webp 96w, /_images/e1e341360cb3a117ee1e0e4f-240.webp 240w, /_images/e1e341360cb3a117ee1e0e4f-480.webp 480w, /_images/e1e341360cb3a117ee1e0e4f-512.webp 512w" sizes="auto, 20px" loading="lazy" decoding="async" data-original="/img/logo.webp"></picture>One</a></div><div class="compliance-group"><a class="footer-bar-link" href="https://github.com/iWangJiaxiang/WonderShine"><div class="status-light"></div><span>本站及主题基于 Astro 构建</span></a></div></div></div><div class="footer-bar-right"><a class="footer-bar-link" href="/subscribe/">订阅</a><a class="footer-bar-link" href="/llms.txt" data-astro-reload>AI 索引</a><a class="footer-bar-link" href="https://github.com/iWangJiaxiang/WonderShine" target="_blank" rel="noopener">主题</a><a class="footer-bar-link" href="/about/">关于</a></div></div></div><div id="quit-box" onclick="typeof RemoveRewardMask === 'function' &amp;&amp; RemoveRewardMask()"></div></footer></div><div id="sidebar"><dialog id="sidebar-menus" data-responsive-drawer aria-labelledby="mobile-navigation-title" data-default-theme="system"><header class="drawer-heading"><strong id="mobile-navigation-title">导航</strong><button type="button" data-drawer-close aria-label="关闭" autofocus><i class="icon-xmark" aria-hidden="true"></i></button></header><nav class="drawer-links" aria-label="导航"><a class="drawer-link" href="/"><i class="icon-house-chimney" aria-hidden="true"></i><span>首页</span><span class="drawer-chevron" aria-hidden="true">›</span></a><details class="drawer-group"><summary><i class="icon-folder" aria-hidden="true"></i><span>文档</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/"><i class="icon-screen" style="font-size:.9em" aria-hidden="true"></i><span>运维</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-file-lines" style="font-size:.9em" aria-hidden="true"></i><span>前端</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-keyboard" style="font-size:.9em" aria-hidden="true"></i><span>编程</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/qi-ta/"><i class="icon-shapes" style="font-size:.9em" aria-hidden="true"></i><span>黑客</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-cube" aria-hidden="true"></i><span>专题</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/topics/"><i class="icon-lightbulb" style="font-size:.9em" aria-hidden="true"></i><span>AI</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/"><i class="icon-book" style="font-size:.9em" aria-hidden="true"></i><span>OneBlog</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-book-open" style="font-size:.9em" aria-hidden="true"></i><span>博客</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/"><i class="icon-github" style="font-size:.9em" aria-hidden="true"></i><span>开源项目</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/qi-ta/"><i class="icon-inbox" style="font-size:.9em" aria-hidden="true"></i><span>NAS</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-file-lines" style="font-size:.9em" aria-hidden="true"></i><span>脚本</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/ji-shu/"><i class="icon-list-ul" style="font-size:.9em" aria-hidden="true"></i><span>面试题</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-star" aria-hidden="true"></i><span>娱乐</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-images" style="font-size:.9em" aria-hidden="true"></i><span>相册</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-dianying" style="font-size:.9em" aria-hidden="true"></i><span>电影</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-music" style="font-size:.9em" aria-hidden="true"></i><span>音乐</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-pencil" aria-hidden="true"></i><span>心路</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/articles/"><i class="icon-hand-heart-fill" style="font-size:.9em" aria-hidden="true"></i><span>懂得</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-dove" style="font-size:.9em" aria-hidden="true"></i><span>宁静致远</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-list-ul" aria-hidden="true"></i><span>归档</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/tags/"><i class="icon-tags" style="font-size:.9em" aria-hidden="true"></i><span>标签页</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/"><i class="icon-folder-open" style="font-size:.9em" aria-hidden="true"></i><span>分类页</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-box-archive" style="font-size:.9em" aria-hidden="true"></i><span>归档页</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-circle-info" aria-hidden="true"></i><span>关于</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-user" style="font-size:.9em" aria-hidden="true"></i><span>关于我</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-house-chimney" style="font-size:.9em" aria-hidden="true"></i><span>关于本站</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/"><i class="icon-history" style="font-size:.9em" aria-hidden="true"></i><span>迭代记录</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-thumbs-up" style="font-size:.9em" aria-hidden="true"></i><span>致谢名单</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/friends/"><i class="icon-link" style="font-size:.9em" aria-hidden="true"></i><span>友链</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/friends/"><i class="icon-fish" style="font-size:.9em" aria-hidden="true"></i><span>鱼塘</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/rss.xml"><i class="icon-rss" style="font-size:.9em" aria-hidden="true"></i><span>RSS 订阅</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-message" style="font-size:.9em" aria-hidden="true"></i><span>留言区</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-logo-moment" style="font-size:.9em" aria-hidden="true"></i><span>朋友圈</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/"><i class="icon-apps-fill" style="font-size:.9em" aria-hidden="true"></i><span>网站导航</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-clock" style="font-size:.9em" aria-hidden="true"></i><span>时间轴</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/equipment/"><i class="icon-artstation" style="font-size:.9em" aria-hidden="true"></i><span>我的装备</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/equipment/"><i class="icon-gear" style="font-size:.9em" aria-hidden="true"></i><span>常用工具</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/categories/shui-wen/"><i class="icon-plant-fill" style="font-size:.9em" aria-hidden="true"></i><span>生活相关</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-folder-open" aria-hidden="true"></i><span>导航</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/"><img src="/img/avatar.webp" width="20" height="20" loading="lazy" alt=""><span>首页</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/"><i class="icon-folder" style="font-size:.9em" aria-hidden="true"></i><span>文档</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/topics/"><i class="icon-cube" style="font-size:.9em" aria-hidden="true"></i><span>专题</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/threads/"><i class="icon-star" style="font-size:.9em" aria-hidden="true"></i><span>娱乐</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-list-ul" style="font-size:.9em" aria-hidden="true"></i><span>归档</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/about/"><i class="icon-circle-info" style="font-size:.9em" aria-hidden="true"></i><span>关于</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-lightbulb" aria-hidden="true"></i><span>精选</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/architecture-highlights/"><i class="icon-lightbulb" style="font-size:.9em" aria-hidden="true"></i><span>架构特色</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/collections/oneblog-v2-handbook/oneblog-intro/"><i class="icon-book-open" style="font-size:.9em" aria-hidden="true"></i><span>OneBlog 介绍</span></a></div></div></div></details><details class="drawer-group"><summary><i class="icon-dashboard" aria-hidden="true"></i><span>工具</span><span class="drawer-chevron" aria-hidden="true">›</span></summary><div class="drawer-children"><div class="menus_item_child"><div class="recursion_menus_item"><a class="site-page child nav-item" href="/dashboard/"><i class="icon-dashboard" style="font-size:.9em" aria-hidden="true"></i><span>写作后台</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/timeline/"><i class="icon-clock" style="font-size:.9em" aria-hidden="true"></i><span>时间线</span></a></div><div class="recursion_menus_item"><a class="site-page child nav-item" href="/equipment/"><i class="icon-artstation" style="font-size:.9em" aria-hidden="true"></i><span>我的装备</span></a></div></div></div></details></nav><section class="drawer-tools" aria-label="外观"><p>外观</p><div class="theme-options"><button type="button" data-theme-choice="light" aria-pressed="false">浅色</button><button type="button" data-theme-choice="dark" aria-pressed="false">深色</button><button type="button" data-theme-choice="system" aria-pressed="false">跟随系统</button></div></section><button type="button" class="drawer-random" data-random-article><i class="icon-dice" aria-hidden="true"></i>随机文章<span aria-hidden="true">›</span></button></dialog><script type="module">var e=window,t,n;document.addEventListener(`astro:before-preparation`,()=>{document.querySelector(`#sidebar-menus[open]`)?.close()}),document.addEventListener(`astro:before-swap`,()=>{t?.(),t=void 0}),document.addEventListener(`astro:page-load`,()=>{if(n===document.body)return;n=document.body;let r=document.querySelector(`[data-responsive-drawer]`),i=document.querySelector(`#toggle-menu button`);if(!r||!i)return;let a=new AbortController,o={signal:a.signal},s=i.closest(`[data-home-nav]`),c=matchMedia(`(max-width:1023px)`),l=``,u=[...r.querySelectorAll(`[data-theme-choice]`)],d=()=>{let t=!1;try{t=localStorage.getItem(`site-theme-system`)===`true`}catch{}let n=t?`system`:e.saveToLocal?.get(`theme`)||r.dataset.defaultTheme||`system`;u.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.themeChoice===n)))};i.addEventListener(`click`,()=>{r.open||(document.querySelectorAll(`.nav-language-switch[open],.compact-more[open]`).forEach(e=>e.open=!1),d(),l=document.body.style.overflow,document.body.style.overflow=`hidden`,r.showModal(),i.setAttribute(`aria-expanded`,`true`))},o),r.addEventListener(`close`,()=>{document.body.style.overflow=l,i.setAttribute(`aria-expanded`,`false`)},o),r.querySelector(`[data-drawer-close]`)?.addEventListener(`click`,()=>r.close(),o),r.addEventListener(`click`,e=>{if(e.target===r){let t=r.getBoundingClientRect();(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&r.close()}e.target instanceof Element&&e.target.closest(`a[href]`)&&r.close()},o);let f=s&&new MutationObserver(()=>{!s.classList.contains(`hide-menu`)&&r.open&&r.close()});s?f?.observe(s,{attributeFilter:[`class`]}):c.addEventListener(`change`,e=>{!e.matches&&r.open&&r.close()},o),u.forEach(t=>t.addEventListener(`click`,()=>{let n=t.dataset.themeChoice;try{n===`system`?(localStorage.removeItem(`theme`),localStorage.setItem(`site-theme-system`,`true`)):localStorage.removeItem(`site-theme-system`)}catch{}n!==`system`&&e.saveToLocal?.set(`theme`,n,365),n===`dark`||n===`system`&&matchMedia(`(prefers-color-scheme:dark)`).matches?e.activateDarkMode?.():e.activateLightMode?.(),d()},o)),r.querySelector(`[data-random-article]`)?.addEventListener(`click`,()=>{r.close(),e.toRandomPost?.()},o),document.addEventListener(`click`,e=>{document.querySelectorAll(`.compact-more[open]`).forEach(t=>{(e.target instanceof Node&&!t.contains(e.target)||e.target instanceof Element&&e.target.closest(`a[href]`))&&(t.open=!1)})},o),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&document.querySelectorAll(`.compact-more[open]`).forEach(e=>{e.open=!1,e.querySelector(`summary`)?.focus()})},o),t=()=>{f?.disconnect(),r.open&&r.close(),a.abort()}});</script></div><dialog id="console" aria-label="显示中控台"><button type="button" class="close-btn" autofocus onclick="wjx.hideConsole()" aria-label="关闭"><i class="icon-circle-xmark"></i></button><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title">最近评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags" onclick="wjx.hideConsole()"><div class="card-content"><div class="author-content-item-tips">标签</div><span class="author-content-item-title">寻找感兴趣的领域</span></div><div class="card-tag-cloud"><a href="/tags/shui-wen/" rel="tag" style="font-size:1em;color:#d3d3d3">水文<sup>2</sup></a><a href="/tags/ji-shu/" rel="tag" style="font-size:1em;color:#d3d3d3">技术<sup>3</sup></a><a href="/tags/qi-ta/" rel="tag" style="font-size:1em;color:#d3d3d3">其它<sup>1</sup></a><a href="/tags/jia-gou/" rel="tag" style="font-size:1em;color:#d3d3d3">架构<sup>3</sup></a><a href="/tags/oneblog-v2/" rel="tag" style="font-size:1em;color:#d3d3d3">OneBlog-v2<sup>4</sup></a><a href="/tags/w3c-yyds/" rel="tag" style="font-size:1em;color:#d3d3d3">w3c-yyds<sup>1</sup></a><a href="/tags/666/" rel="tag" style="font-size:1em;color:#d3d3d3">666<sup>1</sup></a><a href="/tags/edgeone/" rel="tag" style="font-size:1em;color:#d3d3d3">EdgeOne<sup>2</sup></a><a href="/tags/git/" rel="tag" style="font-size:1em;color:#d3d3d3">Git<sup>2</sup></a><a href="/tags/cnb/" rel="tag" style="font-size:1em;color:#d3d3d3">CNB<sup>2</sup></a><a href="/tags/blob/" rel="tag" style="font-size:1em;color:#d3d3d3">Blob<sup>1</sup></a><a href="/tags/hou-tai/" rel="tag" style="font-size:1em;color:#d3d3d3">后台<sup>1</sup></a></div></div><div class="console-card history" onclick="wjx.hideConsole()"><div class="item-headline"><i class="fas fa-archive"></i><span>文章</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/articles/#2026-10"><span class="card-archive-list-date">2026-10</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span class="card-archive-list-count-unit">篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/articles/#2026-09"><span class="card-archive-list-date">2026-09</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span class="card-archive-list-count-unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><button class="darkmode_switchbutton" onclick="navFn.switchDarkMode()" title="显示模式切换"><i class="icon-moon-clear-fill"></i></button></div><div class="console-btn-item" id="consoleHideAside"><button class="asideSwitch" onclick="wjx.hideAsideBtn()" title="边栏显示控制"><i class="icon-arrows-left-right"></i></button></div></div><div class="console-mask" onclick="wjx.hideConsole()"></div></dialog><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" title="简繁转换">繁</button><button id="darkmode" title="浅色和深色模式转换"><i class="icon-circle-half-stroke"></i></button><button id="hide-aside-btn" title="单栏和双栏切换"><i class="icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" title="设置"><i class="icon-gear"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="icon-chat--fill"></i></a><button id="go-up" title="回到顶部"><i class="icon-arrow-up"></i></button></div></div><div class="js-pjax"><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="icon-arrow-rotate-right"></i></div><div class="rightMenu-item" id="menu-top"><i class="icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="icon-paste"></i><span>粘贴文本</span></div><div class="rightMenu-item" id="menu-commenttext"><i class="icon-comment-medical"></i><span>引用到评论</span></div><div class="rightMenu-item" id="menu-newwindow"><i class="icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="icon-search--line"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="icon-baidu"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="icon-copy"></i><span>复制歌名</span></div><a class="rightMenu-item" id="menu-music-playlist" href target="_blank" rel="noopener"><i class="icon-radio"></i><span>查看所有歌曲</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><div class="rightMenu-item" id="menu-copy"><i class="icon-copy"></i><span>复制地址</span></div><div class="rightMenu-item" id="menu-darkmode"><i class="icon-moon-clear-fill"></i><span class="menu-darkmode-text">深色模式</span></div><div class="rightMenu-item" id="menu-translate"><i class="icon-fanti"></i><span>轉為繁體</span></div></div></div><div id="rightmenu-mask"></div></div><dialog id="site-search" class="site-search-dialog" data-state="initial" aria-labelledby="search-title" data-labels="{&quot;loading&quot;:&quot;正在加载中...&quot;,&quot;search_ready&quot;:&quot;输入关键词，发现更多内容&quot;,&quot;search_error&quot;:&quot;暂时无法搜索&quot;,&quot;search_error_detail&quot;:&quot;搜索服务暂时没有响应。可以保留关键词重试，或先浏览文章。&quot;,&quot;search_no_results&quot;:&quot;没有找到相关内容&quot;,&quot;search_no_results_detail&quot;:&quot;没有找到与「{query}」相关的内容，试试更简短的关键词。&quot;,&quot;search_matches&quot;:&quot;找到 {count} 条匹配&quot;,&quot;search_page&quot;:&quot;{current} / {total}&quot;}" data-site-url="https://oneblogv2.onedayxyy.cn"><header class="search-heading"><span id="search-title">搜索</span><button type="button" class="search-dismiss" aria-label="关闭"><i class="icon-xmark" aria-hidden="true"></i></button></header><form class="search-form" role="search" aria-label="站内搜索" toolname="search_site" tooldescription="按关键词搜索本站，返回匹配的标题、链接和摘要。" toolautosubmit="true"><input id="search-query" name="query" type="search" placeholder="输入关键词后按下回车查找" autocomplete="off" spellcheck="false" maxlength="512" required autofocus aria-label="搜索" aria-controls="search-results" toolparamdescription="用于站内搜索的关键词"><button type="button" class="search-clear" hidden aria-label="清空关键词"><i class="icon-xmark" aria-hidden="true"></i></button></form><hr class="search-divider" aria-hidden="true"><div class="search-body"><section class="search-feedback" hidden><span class="search-state-icon" aria-hidden="true">⌕</span><h2 class="search-state-title"></h2><p class="search-state-detail"></p><button type="button" class="search-retry" hidden>重新搜索</button><a class="search-browse" href="/articles/" hidden>浏览文章</a></section><ol id="search-results" aria-label="搜索结果" hidden></ol></div><footer class="search-footer"><span class="search-status" role="status" aria-live="polite">输入关键词，发现更多内容</span><nav class="search-pager" aria-label="搜索结果分页" hidden><button type="button" class="search-prev" aria-label="上一页">←</button><span class="search-page"></span><button type="button" class="search-next" aria-label="下一页">→</button></nav><span class="search-key-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开</span></footer></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.Dz-I8lDY.js"></script><script data-astro-rerun>window.$rightside=document.getElementById('rightside');</script><script defer src="/libs/snackbar/snackbar.min.js"></script><script defer src="/libs/fast-average-color/index.browser.min.js"></script><script defer src="/libs/tocbot/4.18.2/tocbot.min.js"></script><script defer src="/js/main.js"></script><script defer src="/js/rightmenu.js"></script><script defer src="/js/bundle.js"></script><script defer src="/js/tw_cn.js"></script><script defer src="/js/i18n.js"></script><canvas data-astro-transition-persist="universe" id="universe" width="1312" height="880"></canvas><script defer src="/libs/canvas/dark.js"></script><script data-astro-rerun>(function(){const settings = {"enabled":true,"envId":"","count":5,"site":"https://oneblogv2.onedayxyy.cn","lang":"zh-CN","timeZone":"Asia/Shanghai","empty":"暂无评论","error":"暂时无法加载评论","labels":{"image":"[图片]","link":"[链接]","code":"[代码]"},"dates":{"just":"刚刚","minute":"分钟前","hour":"小时前","day":"天前"}};
+
+document.addEventListener('astro:page-load',async()=>{
+  const containers=[document.querySelector('#card-newest-comments .aside-list'),document.getElementById('newcomm')].filter(Boolean);
+  if(!containers.length)return;
+  // Empty comment lists have no box until rendered; observe the surrounding card.
+  const targets=containers.map(container=>container.closest?.('#card-newest-comments, .card-widget')||container.parentElement||container);
+  const page=document.body,controller=new AbortController();
+  const cancel=()=>controller.abort();
+  const active=()=>!controller.signal.aborted&&document.body===page;
+  document.addEventListener('astro:before-swap',cancel,{once:true});
+  const waitForVisible=()=>new Promise(resolve=>{
+    let intersection,mutations,frame;
+    const visible=container=>{
+      if(!container.isConnected||container.closest?.('#console:not([open])'))return false;
+      const rect=container.getBoundingClientRect();
+      if(!rect.width||!rect.height||rect.bottom<=0||rect.top>=innerHeight||rect.right<=0||rect.left>=innerWidth)return false;
+      for(let node=container;node&&node!==document;node=node.parentElement){const style=getComputedStyle(node);if(style.display==='none'||style.visibility==='hidden'||Number(style.opacity)===0)return false;}
+      return true;
+    };
+    const finish=value=>{
+      intersection?.disconnect();mutations?.disconnect();if(frame)cancelAnimationFrame(frame);
+      window.removeEventListener('scroll',schedule,true);window.removeEventListener('resize',schedule);
+      controller.signal.removeEventListener('abort',aborted);resolve(value);
+    };
+    const check=()=>{frame=undefined;if(!active())finish(false);else if(targets.some(visible))finish(true);};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(check);};
+    const aborted=()=>finish(false);
+    if(!active()){resolve(false);return;}
+    if(targets.some(visible)){resolve(true);return;}
+    controller.signal.addEventListener('abort',aborted,{once:true});
+    if(typeof IntersectionObserver!=='undefined'){intersection=new IntersectionObserver(schedule);targets.forEach(node=>intersection.observe(node));}
+    if(typeof MutationObserver!=='undefined'){
+      mutations=new MutationObserver(schedule);
+      const ancestors=new Set();targets.forEach(container=>{for(let node=container;node;node=node.parentElement)ancestors.add(node);});
+      ancestors.forEach(node=>mutations.observe(node,{attributes:true,attributeFilter:['class','style','hidden','open']}));
+    }
+    window.addEventListener('scroll',schedule,{capture:true,passive:true});window.addEventListener('resize',schedule,{passive:true});
+  });
+  const safeURL=value=>{if(typeof value!=='string'||!value.trim())return '';try{const url=new URL(value,settings.site);return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}};
+  const plain=value=>{
+    const body=new DOMParser().parseFromString(typeof value==='string'?value:'','text/html').body;
+    body.querySelectorAll('script,style,iframe,object').forEach(node=>node.remove());
+    // Preserve the theme's compact media placeholders without interpreting remote HTML.
+    for(const [selector,label] of [['pre',settings.labels.code],['a[href]',settings.labels.link],['img',settings.labels.image]]){
+      body.querySelectorAll(selector).forEach(node=>node.replaceWith(document.createTextNode(label)));
+    }
+    const content=(body.textContent||'').trim();
+    return content.length>150?content.slice(0,150)+'...':content;
+  };
+  const relativeDate=date=>{
+    const elapsed=Math.max(0,Date.now()-date.getTime());
+    const days=elapsed/86400000;
+    if(days>=7)return new Intl.DateTimeFormat(settings.lang,{year:days>360?'numeric':undefined,month:'numeric',day:'numeric',timeZone:settings.timeZone}).format(date);
+    const join=(count,suffix)=>count+(settings.lang.startsWith('zh')?'':' ')+suffix.trim();
+    if(days>=1)return join(Math.floor(days),settings.dates.day);
+    if(elapsed>=3600000)return join(Math.floor(elapsed/3600000),settings.dates.hour);
+    if(elapsed>=60000)return join(Math.floor(elapsed/60000),settings.dates.minute);
+    return settings.dates.just;
+  };
+  const render=items=>containers.forEach(container=>{
+    container.replaceChildren();
+    const sidebar=container.id==='newcomm';
+    const limit = sidebar ? settings.count : 6;
+    let displayed = 0;
+    for (const item of items) {
+      const url = safeURL(item?.url);
+      if (!url) continue;
+      const row=document.createElement('div');row.className='aside-list-item';
+      const thumb=document.createElement('a');thumb.className='thumbnail';thumb.href=url;
+      const avatar=item.avatar&&safeURL(item.avatar);if(avatar){const image=document.createElement('img');image.src=avatar;image.alt=item.nick||'';image.loading='lazy';image.decoding='async';thumb.append(image)}
+      const name=document.createElement('div');name.className='name';const nick=document.createElement('span');nick.textContent=(item.nick||'')+(sidebar?' / ':'');name.append(nick);
+      const content=document.createElement('div');content.className='content';const link=document.createElement('a');link.href=url;link.className='comment';link.textContent=plain(item.content);link.title=link.textContent;content.append(link);
+      const time = document.createElement('time');
+      const date = new Date(item.date);
+      if (Number.isFinite(date.getTime())) {
+        time.dateTime = date.toISOString();
+        time.title = date.toLocaleString('sv-SE', {timeZone: settings.timeZone, hourCycle: 'h23'});
+        time.textContent = relativeDate(date);
+      }
+      // Sidebar CSS intentionally hides direct content > time for article widgets.
+      // Comment attribution therefore belongs inside .content > .name, as in the theme.
+      if(sidebar){name.append(time);content.append(name)}else{thumb.append(name);content.append(time)}
+      row.append(thumb,content);container.append(row);
+      if (++displayed >= limit) break;
+    }
+    if (!displayed) container.textContent = settings.empty;
+  });
+  try{
+    if(!await waitForVisible()||!active())return;
+    if (!settings.envId) { render([]); return; }
+    const key = 'twikoo-newest-comments:' + settings.envId;
+    const cached = saveToLocal.get(key);
+    if (cached) {
+      try {
+        const items = JSON.parse(cached);
+        if (Array.isArray(items)) { render(items); return; }
+      } catch { /* Refetch an invalid cache entry. */ }
+    }
+    if (!window.twikoo) await getScript(GLOBAL_CONFIG.source.twikoo.js);
+    if (!active()) return;
+    const rows = await twikoo.getRecentComments({envId: settings.envId, pageSize: Math.max(6, settings.count), includeReply: true});
+    const items = rows.filter(item => typeof item?.url === 'string' && item.url.trim()).map(item => ({
+      content: item.comment, avatar: item.avatar, nick: item.nick,
+      url: item.id ? item.url + '#' + encodeURIComponent(item.id) : item.url,
+      date: item.created,
+    }));
+    if(!active())return;
+    saveToLocal.set(key,JSON.stringify(items),10/(60*24));render(items);
+  }catch{if(active())containers.forEach(container=>{container.textContent=settings.error})}
+  finally{document.removeEventListener('astro:before-swap',cancel);controller.abort();}
+},{once:true});
+})();</script><script type="module" src="/js/live-overlay.js"></script></body></html>

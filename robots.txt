@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://oneblogv2.onedayxyy.cn/sitemap.xml

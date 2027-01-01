@@ -1,0 +1,410 @@
+{
+  "groups": [
+    {
+      "display_name": "个人站点",
+      "description": "我的小破站🤣",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "One",
+          "url": "https://onedayxyy.cn/",
+          "description": "明心见性，爱自己",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/xyy-logo_5d4db049.webp",
+          "label": "小菜鸡",
+          "label_color": "#425AEF"
+        }
+      ]
+    },
+    {
+      "display_name": "博客大佬",
+      "description": "优秀博客作者荟聚💖",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "宇阳",
+          "url": "https://liuyuyang.net",
+          "description": "记录所学知识，缩短和大神的差距！",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/q1.qlogo.cn_69965167_g_365be4d8.jpg",
+          "label": "Thrix博客作者",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "张洪Heo",
+          "url": "https://blog.zhheo.com/",
+          "description": "分享设计与科技生活！",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/blog.zhheo.com_3911d6dd.avif",
+          "label": "张洪Heo博客作者",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "POETIZE-最美博客",
+          "url": "https://poetize.cn/",
+          "description": "高品质的个人网站系统！",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/POETIZE-logo_de0d46a6.avif",
+          "label": "最美博客作者",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "Grtsinry43’s Blog",
+          "url": "https://blog.grtsinry43.com/",
+          "description": "总之岁月漫长，然而值得等待",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/blog.grtsinry43.com_0cbb8723.avif",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "astro道友",
+      "description": "astro博客真丝滑",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "Hyde Blog",
+          "url": "https://seasir.top/",
+          "description": "人心中的成见是一座大山",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/seasir.top_avatar_9f0d71b2.avif",
+          "label": "前端大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "像风",
+          "url": "https://astro.cchaoka.cn/",
+          "description": "博客爱好者",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/astro.cchaoka.cn_069ff89b_avatar.CiGVRPxO_ZdaL96_ad233b16.webp",
+          "label": "大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "番茄主理人",
+          "url": "https://blog.fqzlr.top/",
+          "description": "躬身入局，心为主理，行有尺度，自持本心。",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/g_746bb761.gif"
+        },
+        {
+          "display_name": "DcElysion",
+          "url": "https://blog.dcelysion.cn/",
+          "description": "唯有那份炫目，未曾忘却",
+          "logo": "https://blog.dcelysion.cn/avatar.jpg"
+        }
+      ]
+    },
+    {
+      "display_name": "hugo道友",
+      "description": "hugo博客真丝滑",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "KOK",
+          "url": "https://kok.plus/",
+          "description": "关注我让你亏得更多",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/kok.plus_0efb19dc_tx_46cec5ff.jpeg",
+          "label": "大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "编程随笔",
+          "url": "https://xiaoying.org.cn/",
+          "description": "常用组件及代码封装",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/vp.xiaoying.org.cn_bbe622da.avif",
+          "label": "@记得勇敢 大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "Lumin Blog",
+          "url": "https://www.zhengquan.xyz/",
+          "description": "一个基于 Hugo 构建的现代化个人博客系统",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/img.zhengquan.xyz_44899ec1_1780019289_c534eae7.webp",
+          "label": "大佬",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "Teek道友",
+      "description": "Teek博客，宇宙最美博客，无可反驳😍",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "Teeker",
+          "url": "https://vp.teek.top/",
+          "description": "一个轻量、简洁高效、灵活配置，易于扩展的 VitePress 主题",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/teeker_7bb1ba9a.avif",
+          "label": "Teek博客作者",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "Hyde Blog",
+          "url": "https://teek.seasir.top/",
+          "description": "前端大佬,666",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/hyde_a15cb5e4.avif",
+          "label": "前端大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "威威 Blog",
+          "url": "https://dl-web.top/",
+          "description": "teek伙伴",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/dl-web.top_6777cee9.avif",
+          "label": "Teek开发者2号",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "时光驿站",
+          "url": "https://notes.ksah.cn/",
+          "description": "干活满满的技术笔记",
+          "logo": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/kandu.cxcare.top.svg",
+          "label": "前端大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "凿壁偷光不算偷 Blog",
+          "url": "https://sinc.us.kg/",
+          "description": "teek道友",
+          "logo": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/sinc-us-kg-favicon.ico",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "SnowLin Blog",
+          "url": "https://blog.snowlinlan.com/",
+          "description": "喵喵(?",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/SnowLinBlog-logo_f12a8e95.avif"
+        },
+        {
+          "display_name": "心流笔记",
+          "url": "http://blog.wilsonzy.cn/c/StreamNotes/",
+          "description": "坚持 & 汲取 & 分享（一个记录生活与学习过程中灵感和感悟的空间）",
+          "logo": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/blog.wilsonzy.cn.ico",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "科技语者",
+          "url": "https://www.uopy.top/",
+          "description": "拥抱科技奔赴星辰大海",
+          "logo": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/www.uopy.top.ico",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "MaraPython",
+          "url": "https://marapython.com/",
+          "description": "行而不辍，未来可期",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/marapython.com_1760a546.avif"
+        },
+        {
+          "display_name": "Mujin Blog",
+          "url": "https://blog.charily.top/",
+          "description": "只要一息尚存，就还有希望",
+          "logo": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/blog.charily.top.ico"
+        }
+      ]
+    },
+    {
+      "display_name": "vitepress道友",
+      "description": "vitepress",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "粥里有勺糖",
+          "url": "https://sugarat.top/",
+          "description": "你的指尖,拥有改变世界的力量",
+          "logo": "https://oneimg.onedayxyy.cn/images/image-20261103112747.avif",
+          "label": "大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "leelaa blog",
+          "url": "https://leelaa.cn/",
+          "description": "一个有趣的vitepress博客",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/leelaa.cn-logo_e70840da.avif",
+          "label": "有点意思",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "唯知笔记",
+          "url": "https://note.weizwz.com",
+          "description": "探索知识的无限可能",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/logo_a4353391cbf0889b_e334dfd7.webp",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "wordpress道友",
+      "description": "丝滑",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "清淡时光",
+          "url": "https://www.lybblog.cn/",
+          "description": "丝滑的秀恩爱的wp博客",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/1783406325125-ScreenShot_2026-07-07_143703_085_98a2d54d.png",
+          "label": "真丝滑",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "🕊️灵阈研都",
+          "url": "https://gl.baimu.live/",
+          "description": "风铃白木",
+          "logo": "https://oneimg.onedayxyy.cn/images/image-20261014072935.avif",
+          "label": "前端大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "春日来信",
+          "url": "https://blog.liuchun.cn/",
+          "description": "记录代码、生活与思考。在春日里，给未来写一封信。",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/cropped-2026081013405068-150x150_de42297f.jpg",
+          "label": "小七",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "张洪Heo风格博客",
+      "description": "张洪Hexo博客风格，的确丝滑。",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "时光驿站",
+          "url": "https://blog.ksah.cn",
+          "description": "分享技术与科技生活",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/notes.ksah.cn_59049fc2_logo_bc87da76.svg",
+          "label": "前端大佬",
+          "label_color": "#425AEF"
+        }
+      ]
+    },
+    {
+      "display_name": "技术类",
+      "description": "其它技术大佬",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "张萌萌",
+          "url": "https://blog.nw177.cn",
+          "description": "春风得意马蹄疾 一日看尽长安花。",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/avatar_12aad938.webp",
+          "label": "sin大佬",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "杨工子",
+          "url": "https://www.yangmufa.cn",
+          "description": "我是杨工子；练习编程两年半，C#.Net全栈工程师、RocBlog(鲲鹏博客)作者。",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/www.yangmufa.cn_ui_4dfcfd97.jpeg",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "黑洋葱的博客",
+          "url": "https://www.blacktor.cn/",
+          "description": "黑洋葱",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/www.blacktor.cn_ui_0089c99a.jpeg",
+          "label": "ThriveX群友",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "W3C",
+          "url": "https://image.js.cn/",
+          "description": "博客优秀思路最大贡献道友",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/image.js.cn_6e713f4d_logo_91744861.svg",
+          "label": "真大佬",
+          "label_color": "#94a3b8"
+        },
+        {
+          "display_name": "ToLiucyLinux",
+          "url": "https://liuchenyang.top",
+          "description": "享运维人生，探技术奥秘。ToLiucyLinux，Linux学习优质指南，助你构筑知识体系。",
+          "logo": "https://oneimg.onedayxyy.cn/images/friend-shots/liuchenyang.top_3d89911c.jpg"
+        },
+        {
+          "display_name": "LM's Blog",
+          "url": "https://yaoliumu.me/",
+          "description": "蔷薇今年谢了，明天还会再开",
+          "logo": "https://oneimg.onedayxyy.cn/images/image-20261103073409.avif"
+        },
+        {
+          "display_name": "爱酷语",
+          "url": "https://www.ikuyu.com",
+          "description": "一份记录惊喜、进步与遗憾的生活札记",
+          "logo": "https://oss.ikuyu.com/site/avatars/biming.png"
+        },
+        {
+          "display_name": "一只喵⁹",
+          "url": "https://luvgaze.com",
+          "description": "❀ 等风听雨 ︱ 梅花落 ❀",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/favicon_8222d8d2.ico"
+        },
+        {
+          "display_name": "爱吃甜别加辣",
+          "url": "https://blogs.lovewsx.top/",
+          "description": "记录心事、随笔与细碎温柔，一个安放文字的小站",
+          "logo": "http://mdqny.lovewsx.top/yuzhou/admin/20261115/135537_1x4g5g.jpg",
+          "label": "待确认",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "运维大佬",
+      "description": "删库跑路么",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "运维小弟",
+          "url": "https://blog.srebro.cn",
+          "description": "专注技术积累，探索运维之道",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/srebro.cn_202509231039038_60abb6d3.webp",
+          "label": "大佬",
+          "label_color": "#94a3b8"
+        }
+      ]
+    },
+    {
+      "display_name": "文艺",
+      "description": "爱生活",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "大叔的文字与光影",
+          "url": "https://charles.kimi.site",
+          "description": "把日子过成值得重读的文章",
+          "logo": "https://oneimg.onedayxyy.cn/images/image-20260802214850.avif",
+          "label": "有点丝滑",
+          "label_color": "#425AEF"
+        },
+        {
+          "display_name": "小盖",
+          "url": "https://xiaogai.fun/",
+          "description": "做有意思的事情。",
+          "logo": "https://oneimg.onedayxyy.cn/images/image-20260802010526.avif",
+          "label": "大佬",
+          "label_color": "#425AEF"
+        }
+      ]
+    },
+    {
+      "display_name": "简约风",
+      "description": "大道至简",
+      "display_style": "beautify",
+      "links": [
+        {
+          "display_name": "风·墨",
+          "url": "https://vind.ink/",
+          "description": "风舞弦，墨凝影",
+          "logo": "https://oneimg.onedayxyy.cn/images/site-icons/icon_c1a96e74.png"
+        },
+        {
+          "display_name": "w3c-yyds博客架构",
+          "url": "https://public.w3c.cool/",
+          "description": "666得博客架构",
+          "logo": "https://public.w3c.cool/logo.svg"
+        }
+      ]
+    }
+  ]
+}

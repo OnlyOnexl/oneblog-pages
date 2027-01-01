@@ -1,0 +1,1789 @@
+/* Typography fonts must load first (@import only valid at stylesheet top). */
+@import url('https://registry.npmmirror.com/@chinese-fonts/lxgwwenkai/3.0.0/files/dist/LXGWWenKai-Regular/result.css');
+@import url('https://registry.npmmirror.com/@chinese-fonts/lxgwwenkai/3.0.0/files/dist/LXGWWenKai-Medium/result.css');
+
+/* OneBlog brand tweaks on WonderShine */
+#site-name img,
+#blog_name img,
+.loading-img,
+#copyright-logo {
+  border-radius: 50%;
+}
+
+/*
+ * Typography: match onedayxyy.cn (LXGW WenKai + 16px root on mobile).
+ * WonderShine preflight sets html{font-size:20px}, which inflates rem-based type.
+ */
+:root {
+  --ob-font-sans: 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', 'Songti SC', serif;
+  --ob-font-heading: 'LXGW WenKai Medium', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei',
+    'Songti SC', serif;
+}
+
+html,
+body,
+#site-name,
+#site-title,
+#site-subtitle,
+#article-container,
+#post .post-title,
+h1.post-title {
+  font-family: var(--ob-font-sans) !important;
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6,
+#post .post-title,
+h1.post-title {
+  font-family: var(--ob-font-heading) !important;
+}
+
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 16px !important;
+  }
+
+  body {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Page title (collections / posts without cover header) */
+  #post > .post-title,
+  #post h1.post-title,
+  h1.post-title {
+    font-size: 1.2rem !important; /* 19.2px — old vp-doc h1 */
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+  }
+
+  #article-container {
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+  }
+
+  #article-container p {
+    font-size: 15px !important;
+    line-height: 1.87 !important; /* ~28px */
+  }
+
+  #article-container h1 {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+
+  #article-container h2 {
+    font-size: 1.05rem !important; /* 16.8px */
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+  }
+
+  #article-container h3 {
+    font-size: 1rem !important;
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+  }
+
+  #article-container h4,
+  #article-container h5,
+  #article-container h6 {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Cover-header titles also used on some posts */
+  #post-info .post-title {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/*
+ * 首屏壁纸呼吸：对齐 OneBlog hero-breathing
+ * 桌面约 2.2% / 18s；移动端略小，减少眩晕
+ */
+@keyframes oneblog-hero-breathing {
+  0%,
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    transform: scale(1.022) translateZ(0);
+  }
+}
+
+.pl-container {
+  overflow: hidden;
+}
+
+.pl-container .pl-img {
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: oneblog-hero-breathing 18s ease-in-out 1.5s infinite;
+}
+
+/*
+ * OneBlog 双图层壁纸：::before / ::after 交叉淡入淡出（各 2s）
+ * 先淡入新层，再淡出旧层，中间始终有图，避免硬切闪白
+ */
+.pl-container.oneblog-wallpaper {
+  --layer-a-bg-image: none;
+  --layer-b-bg-image: none;
+  --layer-a-opacity: 0;
+  --layer-b-opacity: 0;
+  --bg-transition-duration: 2s;
+  isolation: isolate;
+  background-color: #0b1220;
+}
+
+.pl-container.oneblog-wallpaper .pl-img.oneblog-wallpaper-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  animation: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+.pl-container.oneblog-wallpaper::before,
+.pl-container.oneblog-wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity var(--bg-transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+  animation: oneblog-hero-breathing 18s ease-in-out 1.5s infinite;
+  animation-delay: 0s;
+  opacity: 0;
+}
+
+/* A 在下、B 在上：B→A 时靠旧层淡出露出新层，A→B 时靠新层淡入盖住旧层 */
+.pl-container.oneblog-wallpaper::before {
+  background-image: var(--layer-a-bg-image);
+  z-index: 1;
+}
+
+.pl-container.oneblog-wallpaper::after {
+  background-image: var(--layer-b-bg-image);
+  z-index: 2;
+}
+
+.pl-container.oneblog-wallpaper.has-layer-a::before {
+  opacity: var(--layer-a-opacity);
+}
+
+.pl-container.oneblog-wallpaper.has-layer-b::after {
+  opacity: var(--layer-b-opacity);
+}
+
+@media (max-width: 768px) {
+  .pl-container .pl-img,
+  .pl-container.oneblog-wallpaper::before,
+  .pl-container.oneblog-wallpaper::after {
+    transform-origin: center center;
+  }
+
+  @keyframes oneblog-hero-breathing {
+    0%,
+    100% {
+      transform: scale(1) translateZ(0);
+    }
+    50% {
+      transform: scale(1.012) translateZ(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-container .pl-img,
+  .pl-container.oneblog-wallpaper::before,
+  .pl-container.oneblog-wallpaper::after {
+    animation: none !important;
+    will-change: auto;
+    transition: none !important;
+  }
+}
+
+html.is-scrolling .pl-container .pl-img,
+html.is-scrolling .pl-container.oneblog-wallpaper::before,
+html.is-scrolling .pl-container.oneblog-wallpaper::after {
+  animation-play-state: paused;
+}
+
+/*
+ * OneBlog 首屏大波浪（~12vh）+ 向下箭头避让
+ * 对齐 onedayxyy.cn .hero-waves / .hero-scroll-indicator
+ */
+#page-header.full_page {
+  position: relative;
+  overflow: hidden;
+}
+
+#page-header.full_page .hero-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 12vh;
+  max-height: 150px;
+  min-height: 72px;
+  margin-bottom: -10px;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 55%,
+    var(--wjx-background, #f7f9fe) 72%,
+    var(--wjx-background, #f7f9fe) 100%
+  );
+}
+
+#page-header.full_page .hero-waves .hero-waves__seal {
+  fill: var(--wjx-background, #f7f9fe);
+}
+
+#page-header.full_page .hero-waves .wave-layer--1 {
+  fill: color-mix(in srgb, var(--wjx-background, #f7f9fe) 88%, #000 12%);
+}
+
+#page-header.full_page .hero-waves .wave-layer--2 {
+  fill: var(--wjx-background, #f7f9fe);
+}
+
+#page-header.full_page .hero-waves .parallax-wave-1 {
+  animation: oneblog-wave-move 25s linear infinite;
+}
+
+#page-header.full_page .hero-waves .parallax-wave-2 {
+  animation: oneblog-wave-move 25s linear infinite;
+  animation-delay: -12.5s;
+}
+
+@keyframes oneblog-wave-move {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-176px, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page .hero-waves .parallax-wave-1,
+  #page-header.full_page .hero-waves .parallax-wave-2 {
+    animation-duration: 18s;
+  }
+
+  #page-header.full_page .hero-waves .parallax-wave-2 {
+    animation-delay: -9s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page .hero-waves .parallax-wave-1,
+  #page-header.full_page .hero-waves .parallax-wave-2 {
+    animation: none !important;
+  }
+}
+
+html.is-scrolling #page-header.full_page .hero-waves .parallax-wave-1,
+html.is-scrolling #page-header.full_page .hero-waves .parallax-wave-2 {
+  animation-play-state: paused;
+}
+
+/*
+ * OneBlog 首屏标题 + 胶囊打字机
+ * 对齐 onedayxyy.cn .hero-title / .hero-subtitle--typed
+ */
+#page-header.full_page #site-info {
+  top: 42%;
+  text-align: center;
+  z-index: 6;
+  padding: 0 1.5rem 7rem;
+}
+
+#page-header.full_page #site-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #fff !important;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.85),
+    0 2px 8px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(6, 182, 212, 0.28),
+    0 4px 22px rgba(0, 0, 0, 0.55);
+}
+
+#page-header.full_page #site-subtitle {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 8px 14px;
+  min-height: 28px;
+  max-width: min(720px, calc(100vw - 2rem));
+  border-radius: 10px;
+  border: 1px solid rgba(14, 116, 144, 0.12);
+  background-color: #f8fafc;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+  color: #0c4a6e !important;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.55;
+  text-align: center;
+  text-shadow: none;
+  vertical-align: top;
+  position: relative;
+  z-index: 6;
+}
+
+#page-header.full_page #site-subtitle #subtitle,
+#page-header.full_page #site-subtitle .typed-cursor {
+  color: #0c4a6e;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+#page-header.full_page #site-subtitle .typed-cursor {
+  color: #0e7490;
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  #page-header.full_page #site-subtitle {
+    margin-inline: 10px;
+    padding: 7px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* 向下箭头：对齐 OneBlog bottom:120px */
+#page-header.full_page #scroll-down {
+  bottom: 120px;
+  z-index: 6;
+  height: auto;
+  padding-bottom: 0;
+}
+
+#page-header.full_page #scroll-down .scroll-down-effects {
+  width: auto;
+  font-size: 42px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  line-height: 1;
+  opacity: 0.92;
+}
+
+#page-header.not-top-img,
+#page-header {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Prefer crisp logo on retina */
+.brand img,
+#site-name .nav-item img {
+  object-fit: cover;
+}
+
+/*
+ * OneBlog 首页顶栏：对齐 onedayxyy.cn
+ * 首屏透明白字；上滑通栏浅底 + 菜单常显；hover 保留现有深色效果
+ * 运行时也会由 home-hero-enhance.js 注入一份
+ */
+#page-header.full_page #nav[data-home-nav],
+#page-header.full_page #nav[data-home-nav]::before,
+#page-header.full_page #nav[data-home-nav]::after {
+  box-shadow: none !important;
+  filter: none !important;
+  outline: none !important;
+}
+
+#page-header #nav[data-home-nav] #page-name,
+#page-header #nav[data-home-nav] #page-name-mask {
+  display: none !important;
+}
+
+/* Article / docs: keep the same solid bar + always-visible menus as scrolled home. */
+#page-header:not(.full_page) #nav[data-home-nav] {
+  background: var(--wjx-card-bg, #f7f9fe) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+#page-header.nav-fixed #nav[data-home-nav] #menus .menus_items,
+#page-header.nav-fixed.nav-visible #nav[data-home-nav] #menus .menus_items,
+#page-header:not(.full_page) #nav[data-home-nav] #menus .menus_items {
+  top: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  transform: none !important;
+  position: relative !important;
+  display: flex !important;
+}
+
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+#page-header.full_page.nav-fixed #nav[data-home-nav] {
+  background: var(--wjx-card-bg, #f7f9fe) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #site-name,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #site-name span,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item > .nav-item,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item > .site-page,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right .nav-item:not(.totopbtn) {
+  color: #fff !important;
+  text-shadow: none !important;
+  font-weight: 500;
+}
+
+/* Back-to-top % badge: light digits on dark pill (nav color rules must not win). */
+#page-header #nav #nav-right #nav-totop .totopbtn,
+#page-header #nav #nav-right #nav-totop .totopbtn #percent,
+#page-header.full_page.nav-fixed #nav[data-home-nav] #nav-right #nav-totop .totopbtn,
+#page-header.full_page.nav-fixed #nav[data-home-nav] #nav-right #nav-totop .totopbtn #percent,
+#page-header.full_page.nav-fixed #nav[data-home-nav] #nav-right #nav-totop .totopbtn i {
+  color: var(--wjx-card-bg, #fff) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#page-header #nav #nav-right #nav-totop .totopbtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  background: var(--wjx-fontcolor, #363636) !important;
+}
+
+#page-header #nav #nav-right #nav-totop .totopbtn #percent {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item:hover > .nav-item,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item:hover > .site-page,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item:focus-within > .nav-item,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #menus .menus_items > .menus_item:focus-within > .site-page,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right .nav-item:hover,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right .nav-item:focus-visible {
+  color: #111 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Right utility icons: force glyph dark on white hover (i stays #fff otherwise). */
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right .nav-item:hover i,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right a:hover i,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right button:hover i,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right .nav-item:focus-visible i,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right a:focus-visible i,
+#page-header.full_page:not(.nav-fixed) #nav[data-home-nav] #nav-right button:focus-visible i {
+  color: #111 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+#page-header.full_page.nav-fixed #nav[data-home-nav] #menus .menus_items,
+#page-header.full_page.nav-fixed.nav-visible #nav[data-home-nav] #menus .menus_items {
+  top: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Keep submenu reachable: full-height hit area + bridge under parent */
+@media (min-width: 901px) {
+  #page-header.full_page #nav[data-home-nav] #menus .menus_items > .menus_item {
+    height: 60px;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  #page-header.full_page #nav[data-home-nav] #menus .menus_items > .menus_item > .menus_item_child {
+    top: 100% !important;
+    margin-top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    z-index: 220 !important;
+    animation: none !important;
+  }
+
+  #page-header.full_page #nav[data-home-nav] #menus .menus_items > .menus_item > .menus_item_child::before {
+    top: -18px !important;
+    height: 22px !important;
+  }
+}
+
+#page-header.full_page #nav[data-home-nav] #menus .menus_item_child,
+#page-header.full_page #nav[data-home-nav] #menus .menus_item_child .nav-item,
+#page-header.full_page #nav[data-home-nav] #menus .menus_item_child .site-page,
+#page-header.full_page #nav[data-home-nav] #menus .menus_item_child i {
+  color: var(--wjx-fontcolor, #363636) !important;
+  text-shadow: none !important;
+}
+
+/*
+ * OneBlog 旧站首页布局/侧栏/卡片
+ * 参考 onedayxyy.cn：近全宽自适应 + 360 侧栏 + 三列紧凑卡片
+ */
+body:has(#page-header.full_page) {
+  --layout-max-width: 1800px;
+  --ob-aside-width: 360px;
+  --ob-home-gap: 34px;
+  --ob-card-radius: 16px;
+  --ob-card-shadow: rgba(44, 45, 48, 0.03) 0 1px 2px, rgba(44, 45, 48, 0.04) 0 6px 18px;
+}
+
+body:has(#page-header.full_page) #home_top {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  body:has(#page-header.full_page) #content-inner.layout {
+    width: min(100% - 40px, var(--layout-max-width)) !important;
+    max-width: var(--layout-max-width) !important;
+    margin: 1rem auto 0 !important;
+    padding: 24px 20px 68px !important;
+    gap: var(--ob-home-gap);
+    align-items: flex-start;
+  }
+
+  body:has(#page-header.full_page) #content-inner.layout.left-aside > #aside-content {
+    width: var(--ob-aside-width) !important;
+    min-width: var(--ob-aside-width) !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  body:has(#page-header.full_page) #content-inner.layout.left-aside > #recent-posts {
+    width: calc(100% - var(--ob-aside-width) - var(--ob-home-gap)) !important;
+    max-width: none !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  body:has(#page-header.full_page) {
+    --layout-max-width: 100%;
+    --ob-aside-width: 300px;
+    --ob-home-gap: 20px;
+  }
+}
+
+#category-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--wjx-card-bg, #fff);
+  box-shadow: var(--ob-card-shadow);
+  border: 0;
+  padding: 6.4px 13.6px 6.4px 8.8px;
+  margin-bottom: 0;
+}
+
+#category-bar-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+#category-bar .category-bar-more {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--wjx-secondtext, #6b7280);
+}
+
+/* 三列紧凑卡片：打掉主题 absolute/hover 文字布局 */
+@media (min-width: 901px) {
+  body:has(#page-header.full_page) #recent-posts {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 28px;
+    justify-content: stretch;
+    align-items: stretch !important;
+    align-content: start;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > #category-bar,
+  body:has(#page-header.full_page) #recent-posts > .oneblog-section-title,
+  body:has(#page-header.full_page) #recent-posts > .pagination,
+  body:has(#page-header.full_page) #recent-posts > #pagination,
+  body:has(#page-header.full_page) #recent-posts > script {
+    grid-column: 1 / -1;
+  }
+
+  /* Category bar sits in the same grid — eat most of the first row-gap. */
+  body:has(#page-header.full_page) #recent-posts > #category-bar {
+    margin-bottom: -16px !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 {
+    width: auto !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    border-radius: var(--ob-card-radius) !important;
+    overflow: hidden;
+    background: var(--wjx-card-bg, #fff) !important;
+    box-shadow: var(--ob-card-shadow) !important;
+    border: 0 !important;
+    clip-path: none !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(44, 45, 48, 0.1) !important;
+    border: 0 !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .post_cover {
+    width: 100% !important;
+    height: 250px !important;
+    border-radius: 0 !important;
+    order: 0 !important;
+    flex: 0 0 250px;
+    position: relative !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .post_cover .post_bg,
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .post_cover img {
+    border-radius: 0 !important;
+    object-fit: cover;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* 分类 tip 已迁到 meta；封面角标由 .oneblog-feed-badge 负责 */
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .recent-post-info-top-tips {
+    display: none !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .recent-post-info {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    /* Match onedayxyy.cn .card-content-compact */
+    padding: 12.8px 14.4px 12.48px !important;
+    order: 1 !important;
+    background: var(--wjx-card-bg, #fff) !important;
+    box-sizing: border-box !important;
+  }
+
+  /*
+   * Theme default: .recent-post-info-top { padding: 0 32px }
+   * That leaves empty gutters beside the title (the white holes in screenshots).
+   */
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .recent-post-info-top {
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-title,
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .content,
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-meta-wrap {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    transform: none !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-title,
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-title {
+    font-size: 15.2px !important;
+    font-weight: 650 !important;
+    line-height: 1.38 !important;
+    margin: 0 0 3.52px !important;
+    /* Always reserve 2 title lines so short titles don't shrink the card. */
+    min-height: calc(15.2px * 1.38 * 2) !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--wjx-fontcolor, #1a1816) !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .content {
+    position: static !important;
+    -webkit-line-clamp: 1 !important;
+    line-clamp: 1 !important;
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    color: color-mix(in srgb, var(--wjx-fontcolor, #3a352f) 92%, transparent) !important;
+    opacity: 1 !important;
+    min-height: 1.45em !important;
+    max-height: 1.45em !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-meta-wrap {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin-top: auto !important;
+    padding: 6px 0 0 !important;
+    font-size: 11.2px !important;
+    line-height: 1.6 !important;
+    color: color-mix(in srgb, #574f4e 95%, transparent) !important;
+    overflow: hidden;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-meta-wrap .oneblog-meta-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4.48px !important;
+    min-width: 0;
+    flex: 0 1 auto;
+    font-size: 11.2px !important;
+    line-height: 1.6 !important;
+    color: inherit !important;
+    white-space: nowrap;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .article-meta-wrap .oneblog-meta-item svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex: 0 0 auto !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  body:has(#page-header.full_page) #recent-posts > .recent-post-item.col3 .post_cover {
+    border-radius: 15px 15px 0 0 !important;
+  }
+}
+
+#recent-posts > .recent-post-item {
+  position: relative;
+}
+
+/* 侧栏：旧站 360 卡片风格 */
+body:has(#page-header.full_page) #aside-content .card-widget,
+body:has(#page-header.full_page) #aside-content .oneblog-side-card {
+  border-radius: var(--ob-card-radius) !important;
+  box-shadow: var(--ob-card-shadow) !important;
+  border: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 16.8px !important;
+  overflow: hidden;
+  background: var(--wjx-card-bg, #fff);
+}
+
+/*
+ * 资料卡：完整对齐 onedayxyy.cn .blogger-card
+ * 独立背景图 + 头像状态表情 + 毛玻璃社交图标 + 签名正常文档流
+ * （运行时细节由 sidebar-cards-enhance.js 注入，这里做静态兜底）
+ */
+body:has(#page-header.full_page) #aside-content .card-info {
+  position: relative !important;
+  padding: 0 !important;
+  background: #1e293b !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-blogger-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .card-content {
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 0 !important;
+  padding: 32px 20px 28px !important;
+  background: transparent !important;
+  background-image: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: center !important;
+  border-radius: inherit !important;
+  overflow: visible !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-avatar-wrap {
+  position: relative !important;
+  width: 120px !important;
+  height: 120px !important;
+  margin: 0 auto 16px !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .author-info__sayhi {
+  display: none !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .avatar-img {
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+  object-fit: cover !important;
+  transition: transform 0.6s linear !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-avatar-wrap:hover .avatar-img {
+  transform: rotate(360deg);
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-status-icon {
+  position: absolute !important;
+  bottom: 2px !important;
+  right: 2px !important;
+  z-index: 2;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .author-info__name {
+  width: 100% !important;
+  font-size: 20.8px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin: 0 0 8px !important;
+  text-align: center !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .author-info__description,
+body:has(#page-header.full_page) #aside-content .card-info .author-info__desc {
+  position: static !important;
+  width: 100% !important;
+  margin: 0 !important;
+  font-size: 14.4px !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .banner-button-group,
+body:has(#page-header.full_page) #aside-content .card-info .card-info-social-icons {
+  display: none !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-social-icons {
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 10.4px !important;
+  width: 100% !important;
+  margin: 16px 0 12px !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-social-icons .ob-social-icon {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 50% !important;
+  /* Dark glass — no backdrop-filter (it bled into milky blobs). White glyphs need dark base. */
+  background: rgba(0, 0, 0, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-social-icons .ob-social-icon:hover {
+  background: rgba(13, 91, 209, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+body:has(#page-header.full_page) #aside-content .card-info .ob-social-icons .ob-social-icon img {
+  /* Theme sets `#aside-content .card-info a img{position:absolute}` for avatar — override or glyphs get clipped out of the 40px circle. */
+  position: static !important;
+  inset: auto !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  margin: 0 !important;
+  display: block !important;
+  object-fit: contain !important;
+  /* Crisp white glyph only — no drop-shadow halos. */
+  filter: brightness(0) invert(1);
+}
+
+body:has(#page-header.full_page) #aside-content .item-headline {
+  margin: 0 !important;
+  padding: 15.2px 19.2px !important;
+  font-size: 15.6px !important;
+  font-weight: 650 !important;
+  line-height: 1.6 !important;
+  border-bottom: 1px solid var(--wjx-card-border, #e3e8f7);
+}
+
+body:has(#page-header.full_page) #aside-content .item-headline i {
+  font-size: 16px !important;
+  color: var(--wjx-theme, #0e7490) !important;
+  margin-right: 6px;
+}
+
+/* Tags widget ships an empty second .item-headline — hide it. */
+body:has(#page-header.full_page) #aside-content .card-tags > .item-headline:empty,
+body:has(#page-header.full_page) #aside-content .card-tags > .item-headline:not(:first-child) {
+  display: none !important;
+}
+
+/*
+ * 文章分类：对齐 onedayxyy.cn .tk-categories
+ * 单列名/计数；计数浅蓝胶囊；悬停左边线 + 主题浅底
+ */
+body:has(#page-header.full_page) #aside-content .card-categories .aside-list {
+  display: block !important;
+  width: 100% !important;
+  padding: 12px 16px 14px !important;
+  margin: 0 !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Theme forces flex-direction:column on category anchors — override with equal/higher specificity. */
+#aside-content .card-categories ul.card-category-list > .card-category-list-item a,
+#aside-content .card-categories .card-category-list-link,
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-link {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  align-content: unset !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 5px 8px !important;
+  margin: 0 !important;
+  border-radius: 2px !important;
+  border: 0 !important;
+  border-left: 2px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, padding-left 0.2s;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-link:hover {
+  background: color-mix(in srgb, var(--wjx-theme, #0e7490) 5%, transparent) !important;
+  border-left-color: var(--wjx-theme, #0e7490) !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-name {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  max-width: none !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  color: var(--wjx-fontcolor, #1a1816) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Theme hides counts by default — restore old-site pill badges. */
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 24px !important;
+  height: 19px !important;
+  padding: 0 7.2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--wjx-theme, #229bc3) 12%, transparent) !important;
+  color: rgb(55, 65, 81) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .card-category-list-link:hover .card-category-list-count {
+  background: var(--wjx-theme, #0e7490) !important;
+  color: #fff !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .ob-category-more {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding: 4px 8px 2px !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .ob-category-more a {
+  color: var(--wjx-theme, #0e7490) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-categories .ob-category-more a:hover {
+  opacity: 0.85;
+}
+
+/*
+ * 热门标签：对齐 onedayxyy.cn .tk-hot-tags
+ * 多色 pastel 描边 chip + 右上角计数，不是单色圆角 pill
+ */
+body:has(#page-header.full_page) #aside-content .card-tag-cloud {
+  padding: 10.4px 13.6px 12.8px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-content: flex-start !important;
+  gap: 5px 6px !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a,
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a.tag-item {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 3px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 3px !important;
+  border: 1px solid !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 24px !important;
+  text-decoration: none !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s;
+}
+
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: rgba(0, 0, 0, 0.15) 0 2px 8px !important;
+  background: inherit !important;
+  color: inherit !important;
+}
+
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a sup {
+  position: relative !important;
+  top: -6px !important;
+  margin-left: 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+  vertical-align: baseline !important;
+}
+
+/* 7 pastel tones cycling like old-site tk-tag-tone-* */
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 1) {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1e40af !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 2) {
+  background: #faf5ff !important;
+  border-color: #e9d5ff !important;
+  color: #5b21b6 !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 3) {
+  background: #fdf2f8 !important;
+  border-color: #fbcfe8 !important;
+  color: #9d174d !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 4) {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 5) {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 6) {
+  background: #ecfeff !important;
+  border-color: #a5f3fc !important;
+  color: #155e75 !important;
+}
+body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 7) {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #3730a3 !important;
+}
+
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 1),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 2),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 3),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 4),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 5),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 6),
+[data-theme='dark'] body:has(#page-header.full_page) #aside-content .card-tag-cloud a:nth-child(7n + 7) {
+  background: color-mix(in srgb, currentColor 14%, transparent) !important;
+  border-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+}
+
+/*
+ * Left shortcut panel inherits nav white text on hero pages, so icons vanish
+ * on the frosted white card. Force readable panel colors instead.
+ */
+.back-home-button .back-menu-list-groups {
+  background-color: color-mix(in srgb, var(--wjx-card-bg) 92%, transparent);
+  color: var(--wjx-fontcolor);
+}
+
+.back-home-button .back-menu-list-groups .back-menu-list-title {
+  color: var(--wjx-secondtext);
+}
+
+.back-home-button .back-menu-list-groups .back-menu-item,
+.back-home-button .back-menu-list-groups .back-menu-item i,
+.back-home-button .back-menu-list-groups .back-menu-item .back-menu-item-text {
+  color: var(--wjx-fontcolor) !important;
+}
+
+.back-home-button .back-menu-list-groups .back-menu-item:hover,
+.back-home-button .back-menu-list-groups .back-menu-item:hover i,
+.back-home-button .back-menu-list-groups .back-menu-item:hover .back-menu-item-text {
+  color: var(--wjx-card-bg) !important;
+}
+
+/*
+ * Mobile article / docs: kill WonderShine blue “ear” triangles.
+ * Theme paints #content-inner with --wjx-main while #post keeps
+ * border-radius 12px 12px 0 0 — theme color peeks at both top corners.
+ */
+@media screen and (max-width: 768px) {
+  body:not(.read-mode).post .layout#content-inner,
+  body:not(.read-mode) #body-wrap.post .layout#content-inner {
+    background: var(--wjx-background, #f7f9fe) !important;
+  }
+
+  body:not(.read-mode).post .layout > #post,
+  body:not(.read-mode).post .layout > div:first-child:not(.recent-posts),
+  body:not(.read-mode) #body-wrap.post .layout > #post,
+  body:not(.read-mode) #body-wrap.post .layout > div:first-child:not(.recent-posts) {
+    border-radius: 0 !important;
+  }
+}
+
+/*
+ * Mobile rightside: don't steal reading width; park FABs in the corner.
+ * Inspired by OneBlog (onedayxyy.cn) compact floating controls.
+ */
+@media screen and (max-width: 768px) {
+  body:not(.read-mode) #body-wrap.post:has(~ #rightside) #post {
+    padding-right: var(--layout-gutter, 1rem) !important;
+  }
+
+  #rightside {
+    --rightside-button-size: 30px;
+    right: 10px !important;
+    bottom: max(18px, env(safe-area-inset-bottom, 0px) + 18px) !important;
+    opacity: 0.92 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  #rightside > div > a,
+  #rightside > div > button {
+    width: var(--rightside-button-size);
+    height: var(--rightside-button-size);
+    line-height: var(--rightside-button-size);
+    margin-bottom: 4px;
+    border-radius: 999px;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Settings stay available, but collapse secondary controls by default feel lighter */
+  #rightside #rightside-config-hide:not(.show) {
+    display: none;
+  }
+}
+
+/* Legacy go-up / go-down are replaced by #rocket-wheel (see rocket-wheel-enhance.js). */
+#rightside #go-up,
+#rightside #go-down {
+  display: none !important;
+}
+
+/* Settings gear lives in top nav (after 中控台), not the bottom-right FAB stack. */
+#nav-right #nav-rightside-config {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+#nav-right #nav-rightside-config #rightside-config {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 35px !important;
+  height: 35px !important;
+  margin: 0 !important;
+}
+#nav-right #nav-rightside-config #rightside-config i,
+#nav-right #nav-rightside-config #rightside-config .nav-icon,
+#nav-right #nav-rightside-config #rightside-config .icon-gear {
+  font-size: 17px !important;
+  width: 17px !important;
+  height: 17px !important;
+  line-height: 17px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#nav-right #nav-rightside-config #rightside-config-hide,
+#nav-right #nav-rightside-config #rightside-config-hide.show,
+#nav-right #nav-rightside-config #rightside-config-hide.status {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 1200 !important;
+  display: none;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: max-content !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  border-radius: 12px !important;
+  background: var(--wjx-card-bg, #fff) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  filter: none !important;
+}
+#nav-right #nav-rightside-config #rightside-config-hide.show {
+  display: flex !important;
+}
+#nav-right #nav-rightside-config #rightside-config-hide > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--wjx-main, #4259ef) !important;
+  color: var(--btn-color, #fff) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+#nav-right #nav-rightside-config #rightside-config-hide > button:hover {
+  background: var(--btn-hover-color, #3742d5) !important;
+}
+
+/*
+ * Docs library (collection): OneBlog-style fluid 3-column shell.
+ * Nav / body / TOC use CSS vars; drag handles live in JS.
+ * Regular blog posts keep WonderShine fixed-aside layout.
+ */
+:root {
+  --ob-col-nav: 260px;
+  --ob-col-toc: 240px;
+}
+
+/*
+ * Docs + articles: right rail is TOC only.
+ * Hide announcement / stats / recent-posts / any non-TOC widget.
+ */
+#content-inner.collection-layout > #aside-content .card-widget:not(#card-toc),
+#content-inner.collection-layout > #aside-content .oneblog-side-card,
+#body-wrap.post #aside-content .card-widget:not(#card-toc),
+#body-wrap.post #aside-content .oneblog-side-card,
+#content-inner:has(#card-toc) > #aside-content .card-widget:not(#card-toc),
+#content-inner:has(#card-toc) > #aside-content .oneblog-side-card {
+  display: none !important;
+}
+
+/*
+ * Articles: keep config location=left-aside for homepage, but force TOC to the
+ * right rail (WonderShine left-aside flips order:2 on the post column).
+ * Left rail must stay empty — no profile / categories / tags / extras.
+ */
+#body-wrap.post #content-inner.left-aside > #aside-content:not(:has(#card-toc)) {
+  display: none !important;
+}
+
+#body-wrap.post #content-inner.left-aside > #aside-content .card-widget:not(#card-toc),
+#body-wrap.post #content-inner.left-aside > #aside-content .oneblog-side-card {
+  display: none !important;
+}
+
+@media screen and (min-width: 1200px) {
+  #body-wrap.post #content-inner.layout.left-aside > div:first-child {
+    order: 0 !important;
+  }
+
+  #body-wrap.post #content-inner.layout.left-aside > #aside-content {
+    order: 1 !important;
+    padding-left: 15px !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .collection-layout.layout#content-inner {
+    display: grid !important;
+    grid-template-columns:
+      minmax(180px, var(--ob-col-nav))
+      minmax(0, 1fr)
+      minmax(180px, var(--ob-col-toc));
+    column-gap: 0;
+    align-items: start;
+    width: min(100%, 1720px);
+    max-width: min(100%, 1720px) !important;
+    margin-inline: auto;
+    padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .collection-layout > #collection-aside {
+    grid-column: 1;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    padding: 0 10px 0 0 !important;
+    position: relative;
+    align-self: stretch;
+    height: auto;
+  }
+
+  .collection-layout > #post {
+    grid-column: 2;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    align-self: start;
+  }
+
+  .collection-layout > #aside-content {
+    grid-column: 3;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    padding-left: 10px !important;
+    position: relative;
+    align-self: stretch;
+    height: auto;
+    display: block !important;
+  }
+
+  .collection-layout #collection-aside .sticky_layout,
+  .collection-layout #aside-content .sticky_layout {
+    position: sticky !important;
+    top: 80px;
+    height: auto;
+    margin-top: 0 !important;
+  }
+
+  .collection-layout #collection-aside .card-widget,
+  .collection-layout #aside-content .card-widget {
+    height: auto;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .collection-layout #collection-aside .collection-tree {
+    max-height: min(70vh, calc(100vh - 160px));
+    overflow: auto;
+  }
+
+  .collection-layout #aside-content #card-toc .toc-content {
+    max-height: calc(100vh - 200px);
+  }
+
+  /* Resize handles */
+  .collection-layout .ob-col-resize {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    z-index: 5;
+    cursor: col-resize;
+    touch-action: none;
+    background: transparent;
+  }
+
+  .collection-layout .ob-col-resize::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 4px;
+    width: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--wjx-card-border, #e5e7eb) 80%, transparent);
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .collection-layout .ob-col-resize:hover::after,
+  .collection-layout .ob-col-resize.is-dragging::after,
+  body.is-ob-col-resizing .collection-layout .ob-col-resize.is-dragging::after {
+    opacity: 1;
+    background: var(--wjx-theme, #425aef);
+  }
+
+  .collection-layout .ob-col-resize--nav {
+    right: -5px;
+  }
+
+  .collection-layout .ob-col-resize--toc {
+    left: -5px;
+  }
+}
+
+@media screen and (min-width: 1300px) {
+  .collection-layout #collection-aside .sticky_layout,
+  .collection-layout #aside-content .sticky_layout {
+    top: calc(60px + 0.5rem);
+  }
+}
+
+body.is-ob-col-resizing {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.is-ob-col-resizing iframe {
+  pointer-events: none !important;
+}
+
+/*
+ * Theme hides #aside-content below 1200px, which also swallows the fixed
+ * mobile TOC panel. Keep a zero-size aside shell so #card-toc can float.
+ */
+@media screen and (max-width: 1200px) {
+  body:not(.read-mode) #aside-content:has(#card-toc) {
+    display: block !important;
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    pointer-events: none;
+  }
+
+  body:not(.read-mode) #aside-content:has(#card-toc) .sticky_layout {
+    display: block !important;
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:not(.read-mode) #aside-content:has(#card-toc) .card-widget:not(#card-toc),
+  body:not(.read-mode) #aside-content:has(#card-toc) .sticky_layout > :not(#card-toc) {
+    display: none !important;
+  }
+
+  body:not(.read-mode) #aside-content #card-toc {
+    pointer-events: auto;
+    position: fixed !important;
+    right: 52px !important;
+    bottom: max(70px, env(safe-area-inset-bottom, 0px) + 70px) !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 1100 !important;
+    width: min(380px, calc(100vw - 72px)) !important;
+    max-width: min(380px, calc(100vw - 72px)) !important;
+    max-height: calc(100vh - 90px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: hidden auto !important;
+    transition: transform 0.3s ease !important;
+    transform: scale(0);
+    transform-origin: right bottom !important;
+  }
+
+  body:not(.read-mode) #aside-content #card-toc.open {
+    transform: scale(1) !important;
+  }
+}
+
+/*
+ * Mobile home: stack sidebar cards under the article feed
+ * (WonderShine hides #aside-content below 1200px; only keeps #card-wechat).
+ * Align with onedayxyy.cn — profile / announce / categories / tags / stats.
+ */
+@media screen and (max-width: 1200px) {
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner.layout {
+    flex-direction: column !important;
+  }
+
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    order: 3 !important;
+    padding: 0 var(--layout-gutter, 1rem) 1.25rem !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content .sticky_layout {
+    display: flex !important;
+    flex-direction: column !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    gap: 0;
+  }
+
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content .card-widget,
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content .oneblog-side-card,
+  html:not(.hide-aside) #home_top + #content-inner #aside-content .card-widget,
+  html:not(.hide-aside) #home_top + #content-inner #aside-content .oneblog-side-card {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 1rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content .card-widget:first-child,
+  html:not(.hide-aside) body:has(#page-header.full_page) #content-inner > #aside-content .sticky_layout > :first-child {
+    margin-top: 0.5rem !important;
+  }
+}
+
+/*
+ * Docs library mobile catalog (collection tree).
+ * Theme hides #collection-aside below 1200px; float it like #card-toc.
+ */
+@media screen and (max-width: 1200px) {
+  .collection-layout #collection-aside {
+    display: block !important;
+    position: fixed !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: max(70px, env(safe-area-inset-bottom, 0px) + 70px) !important;
+    top: auto !important;
+    z-index: 1100 !important;
+    width: min(360px, calc(100vw - 72px)) !important;
+    max-width: min(360px, calc(100vw - 72px)) !important;
+    max-height: calc(100vh - 100px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    transform: scale(0);
+    transform-origin: left bottom !important;
+    transition: transform 0.3s ease !important;
+    pointer-events: none;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .collection-layout #collection-aside.open {
+    transform: scale(1) !important;
+    pointer-events: auto;
+  }
+
+  .collection-layout #collection-aside .sticky_layout {
+    position: static !important;
+    top: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    max-height: calc(100vh - 100px);
+  }
+
+  .collection-layout #collection-aside .card-widget {
+    margin: 0 !important;
+    max-height: calc(100vh - 100px);
+    overflow: hidden auto;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18) !important;
+  }
+
+  .collection-layout #collection-aside .collection-tree {
+    max-height: min(62vh, calc(100vh - 180px));
+    overflow: auto;
+  }
+
+  #collection-aside-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(2px);
+  }
+
+  #collection-aside-mask.open {
+    display: block;
+  }
+
+  #rightside #mobile-catalog-button {
+    display: block;
+  }
+
+  #rightside #mobile-catalog-button.open {
+    color: var(--wjx-card-bg, #fff);
+    background: var(--wjx-theme, #425aef);
+  }
+
+  /* Theme only shows TOC FAB for pageType=post; keep ours visible on docs too. */
+  #rightside #mobile-toc-button {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 1201px) {
+  #rightside #mobile-catalog-button,
+  #collection-aside-mask {
+    display: none !important;
+  }
+}
+
+body.ob-catalog-open {
+  overflow: hidden;
+}

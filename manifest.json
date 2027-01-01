@@ -1,0 +1,15 @@
+{
+  "name": "One",
+  "short_name": "One",
+  "description": "作者：One — WonderShine Astro × Git 即数据库 · 发文即可见",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#425AEF",
+  "icons": [
+    {
+      "src": "/img/logo.webp"
+    }
+  ]
+}

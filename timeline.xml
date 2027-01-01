@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>One - 时间线</title><link>https://oneblogv2.onedayxyy.cn/</link><description>WonderShine Astro × Git 即数据库 · 发文即可见</description><dc:creator>One</dc:creator><image><url>https://oneblogv2.onedayxyy.cn/img/logo.webp</url><title>One - 时间线</title><link>https://oneblogv2.onedayxyy.cn/</link></image><language>zh-CN</language><generator>Astro</generator><atom:link href="https://oneblogv2.onedayxyy.cn/timeline.xml" rel="self" type="application/rss+xml"/><item><title>轻量博客后台选型评估</title><link>https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/</guid><pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/">&lt;h2 id=&quot;jie-lun-zhai-yao&quot;&gt;结论摘要&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;不要整 Nuxt 框架&lt;/strong&gt;；w3c 说的「复制 Nuxt UI」= 抄几段样式，不是上 Nuxt。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地 Hugo OneBlog 后台（PrimeEdge Admin / &lt;code&gt;oneblog-admin&lt;/code&gt;）不能直接套用到 OneBlog-v2&lt;/strong&gt;，内容路径、配置格式、发布模型都绑在 Hugo Teek 上；可复用交互与编辑器经验，不可整仓迁入。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;推荐主路线&lt;/strong&gt;：在现有 &lt;code&gt;/dashboard/&lt;/code&gt; + Cloud Functions 写 Git 管线上，用 &lt;strong&gt;Tailwind（+ Headless UI / Tailwind Admin 模板）&lt;/strong&gt; 重做轻量 SPA；接入成熟 Markdown 编辑器；扩展「文章 / 文档库 / 站点配置」三类 API。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;动态更新&lt;/strong&gt;要拆开看：内容写 CNB 可以近实时；&lt;strong&gt;主题级全量配置要进前台可见&lt;/strong&gt;，在「纯静态 SSG」模式下仍可能要一次轻量发布或走 on-demand/live 读路径，否则「后台改完立刻全站变」做不到。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;本文只做评估，不落地实现。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;1-xu-qiu-chai-jie&quot;&gt;1. 需求拆解&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;编号&lt;/th&gt;
+&lt;th&gt;需求&lt;/th&gt;
+&lt;th&gt;验收口径&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;R1&lt;/td&gt;
+&lt;td&gt;博客主题相关配置可在后台完成，并尽量动态更新&lt;/td&gt;
+&lt;td&gt;能改 &lt;code&gt;config.toml&lt;/code&gt; / &lt;code&gt;data.toml&lt;/code&gt;（及必要的主题开关），保存后读者侧可见，尽量不依赖整站 &lt;code&gt;makers deploy&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R2&lt;/td&gt;
+&lt;td&gt;支持编辑博客文章、文档库文章；Markdown 体验要好&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;content/articles/*&lt;/code&gt;、&lt;code&gt;content/collections/**&lt;/code&gt; 可 CRUD；编辑器需预览、快捷键、常用工具栏，不是裸 &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R3&lt;/td&gt;
+&lt;td&gt;后台尽量轻量&lt;/td&gt;
+&lt;td&gt;不引入 Nuxt / 重量级全栈 CMS；UI 用 Tailwind 体系或抄组件 CSS；与 WonderShine 主题仓解耦&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;隐含约束（与 w3c-yyds / 本仓现状一致）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Git 即数据库&lt;/strong&gt;：权威源是 CNB 上的 Markdown / TOML，不另起业务库。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;主题层少动&lt;/strong&gt;：WonderShine 负责渲染；后台只负责内容与配置的读写接线。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;EdgeOne 构建额度紧&lt;/strong&gt;：后台保存不应触发「整站主题重建」。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;2-w3c-fa-yan-ru-he-li-jie&quot;&gt;2. w3c 发言如何理解&lt;/h2&gt;
+&lt;p&gt;原文要点：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;他用的是 &lt;strong&gt;Nuxt UI 的若干段 CSS&lt;/strong&gt;，不是 Nuxt 框架；上 Nuxt 会偏重。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tailwind CSS + Headless UI&lt;/strong&gt; 能覆盖后台常用控件。&lt;/li&gt;
+&lt;li&gt;给 AI 一个名字即可：&lt;a href=&quot;https://tailwind-admin.com&quot;&gt;Tailwind Admin&lt;/a&gt;（React / Vue / Angular 等多版本的 Tailwind 后台模板），挑一套皮肤开做。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;对 OneBlog-v2 的含义：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;后台可以是 &lt;strong&gt;独立静态 SPA&lt;/strong&gt;（挂在 &lt;code&gt;/dashboard/&lt;/code&gt;），样式走 Tailwind Admin / 自抄 Nuxt UI 片段。&lt;/li&gt;
+&lt;li&gt;业务逻辑继续走现有 &lt;strong&gt;Cloud Functions → isomorphic-git → CNB&lt;/strong&gt;，不必为了后台再挂一套 Node 框架。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;参考链接：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://tailwindcss.com/&quot;&gt;Tailwind CSS&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://headlessui.com/&quot;&gt;Headless UI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://tailwind-admin.com&quot;&gt;Tailwind Admin&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;3-xian-zhuang-pan-dian&quot;&gt;3. 现状盘点&lt;/h2&gt;
+&lt;h3 id=&quot;3-1-oneblog-v2-xian-you-dashboard&quot;&gt;3.1 OneBlog-v2 现有 &lt;code&gt;/dashboard/&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;已有能力：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;登录（&lt;code&gt;ADMIN_PASSWORD&lt;/code&gt; + JWT Cookie）&lt;/li&gt;
+&lt;li&gt;文章列表 / 新建 / 编辑 / 删除 → &lt;code&gt;POST/GET/DELETE /api/admin/posts&lt;/code&gt; → 写 CNB &lt;code&gt;content/articles/&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;少量站点字段 → &lt;code&gt;/api/admin/config&lt;/code&gt;（站名、简介、作者、侧栏简介、头像）&lt;/li&gt;
+&lt;li&gt;本地 &lt;code&gt;astro dev&lt;/code&gt; 经 &lt;code&gt;integrations/local-dashboard.mjs&lt;/code&gt; 代理 API&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;明显缺口（相对 R1/R2）：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项&lt;/th&gt;
+&lt;th&gt;现状&lt;/th&gt;
+&lt;th&gt;缺口&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Markdown 编辑器&lt;/td&gt;
+&lt;td&gt;纯 &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;无预览、无工具栏、体验弱&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;文档库&lt;/td&gt;
+&lt;td&gt;未接&lt;/td&gt;
+&lt;td&gt;无 &lt;code&gt;content/collections/**&lt;/code&gt; CRUD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;主题配置面&lt;/td&gt;
+&lt;td&gt;仅 5 个字段&lt;/td&gt;
+&lt;td&gt;导航、友链、首屏壁纸、评论、侧栏 widgets、&lt;code&gt;data.toml&lt;/code&gt; 大块配置均不可视化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动态更新&lt;/td&gt;
+&lt;td&gt;文章路径尝试 Blob/&lt;code&gt;publishSite&lt;/code&gt;；配置改 TOML&lt;/td&gt;
+&lt;td&gt;静态壳下主题 chrome 常需重建或 live 读才能「马上变」；额度问题已暴露&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;UI 重量&lt;/td&gt;
+&lt;td&gt;自写轻量 HTML/CSS&lt;/td&gt;
+&lt;td&gt;轻，但完成度与观感不足&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;结论：管线方向正确（轻、Git 写），产品完成度不够；&lt;strong&gt;宜增强，不宜推倒换框架。&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&quot;3-2-ben-de-oneblog-hou-tai-hugo-teek-private-oneblog-admin&quot;&gt;3.2 本地 OneBlog 后台（&lt;code&gt;hugo-teek-private/oneblog-admin&lt;/code&gt;）&lt;/h3&gt;
+&lt;p&gt;生产域：&lt;a href=&quot;https://oneblogadmin.onedayxyy.cn&quot;&gt;oneblogadmin.onedayxyy.cn&lt;/a&gt;&lt;br&gt;
+技术栈：PrimeEdge Admin 适配；前端 &lt;code&gt;admin-frontend&lt;/code&gt; 为 &lt;strong&gt;Vue 3 + Element Plus + md-editor-v3 + Vite&lt;/strong&gt;；Functions 读写 &lt;strong&gt;同一 Hugo monorepo&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;已具备且接近 R1/R2 的部分：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;文章管理（&lt;code&gt;hugo-teek-site/content/posts/&lt;/code&gt;）&lt;/li&gt;
+&lt;li&gt;文档管理（&lt;code&gt;content/docs/&lt;/code&gt; 树 + 编辑器）&lt;/li&gt;
+&lt;li&gt;站点配置表单（壁纸、风格、主题色、评论、侧栏等 Teek params）&lt;/li&gt;
+&lt;li&gt;Markdown 编辑器成熟（&lt;code&gt;md-editor-v3&lt;/code&gt;）&lt;/li&gt;
+&lt;li&gt;Git 提交模型清晰&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;3-3-ben-de-mdlive-d-mdlive&quot;&gt;3.3 本地 MDLive（&lt;code&gt;D:\mdlive&lt;/code&gt;）&lt;/h3&gt;
+&lt;p&gt;更接近「极简 w3c 演示」：极轻 dashboard + Git 写 &lt;code&gt;blog/*.md&lt;/code&gt; + 边缘 SSR。编辑器与配置面更弱，但架构纯度高。可作「写路径极简」参考，不宜当完整后台产品。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;4-oneblog-hou-tai-neng-bu-neng-zhi-jie-yong&quot;&gt;4. 「OneBlog 后台能不能直接用？」&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;不能直接用。&lt;/strong&gt; 可借鉴，不可开箱替换。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;维度&lt;/th&gt;
+&lt;th&gt;Hugo OneBlog Admin&lt;/th&gt;
+&lt;th&gt;OneBlog-v2 需要的&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;内容路径&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;hugo-teek-site/content/posts&lt;/code&gt;、&lt;code&gt;docs&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;content/articles&lt;/code&gt;、&lt;code&gt;content/collections&lt;/code&gt;、&lt;code&gt;threads&lt;/code&gt;…&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Front matter&lt;/td&gt;
+&lt;td&gt;Hugo / Teek 字段&lt;/td&gt;
+&lt;td&gt;WonderShine TOML front matter（&lt;code&gt;layout&lt;/code&gt;、&lt;code&gt;taxonomies&lt;/code&gt;、&lt;code&gt;extra&lt;/code&gt;…）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;站点配置&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;user-configuration/*.toml&lt;/code&gt;、&lt;code&gt;teek-plugins&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;config.toml&lt;/code&gt;、&lt;code&gt;data.toml&lt;/code&gt;、主题 extra 段&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;发布模型&lt;/td&gt;
+&lt;td&gt;push → CNB CI → Hugo 构建 → COS/CDN&lt;/td&gt;
+&lt;td&gt;希望少构建；文章走 Git +（可选）live/Blob；主题壳静态部署&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;UI 依赖&lt;/td&gt;
+&lt;td&gt;Element Plus 全家桶&lt;/td&gt;
+&lt;td&gt;w3c 建议更轻的 Tailwind 路线&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;部署形态&lt;/td&gt;
+&lt;td&gt;独立 EO Pages 项目&lt;/td&gt;
+&lt;td&gt;可继续挂在本站 &lt;code&gt;/dashboard/&lt;/code&gt; 或子域，但 API 契约要重写&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;若强行「直接用」：至少要做 &lt;strong&gt;内容适配层&lt;/strong&gt;（路径映射、front matter 转换、配置 schema 重绑）+ &lt;strong&gt;发布链路重接&lt;/strong&gt;。工作量接近「移植壳、重写芯」，收益不如在 v2 现有 dashboard 上长。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;可复用资产（建议挑着用）：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;md-editor-v3&lt;/code&gt;（或同等）的编辑体验与快捷键习惯&lt;/li&gt;
+&lt;li&gt;文档树 UI 交互&lt;/li&gt;
+&lt;li&gt;登录 / JWT / 限流思路&lt;/li&gt;
+&lt;li&gt;配置表单的信息架构（哪些开关该暴露）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;5-fang-an-dui-bi&quot;&gt;5. 方案对比&lt;/h2&gt;
+&lt;h3 id=&quot;fang-an-a-zeng-qiang-xian-you-dashboard-tui-jian&quot;&gt;方案 A — 增强现有 &lt;code&gt;/dashboard/&lt;/code&gt;（推荐）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;做法&lt;/strong&gt;：保留 Cloud Functions 写 Git；用 Tailwind Admin（Vue 或 React 任选，&lt;strong&gt;优先 Vue 以贴近现有 oneblog-admin 编辑器经验&lt;/strong&gt;，或纯静态 HTML + 少量子模块）重做界面；接入 Markdown 编辑器；扩展 API。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;优点&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;最贴合「轻量」与现有仓库&lt;/li&gt;
+&lt;li&gt;不引入 Nuxt / 第二套 CMS&lt;/li&gt;
+&lt;li&gt;与 WonderShine 主题解耦最好&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;代价&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;配置表单要按 &lt;code&gt;config.toml&lt;/code&gt; / &lt;code&gt;data.toml&lt;/code&gt; 重新设计（不能抄 Teek 字段）&lt;/li&gt;
+&lt;li&gt;「主题配置动态更新」要明确读路径策略（见第 6 节）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;工作量（粗估）&lt;/strong&gt;：小步可迭代；MVP（好编辑器 + 文章/文档库 + 核心配置）约中等。&lt;/p&gt;
+&lt;h3 id=&quot;fang-an-b-yi-zhi-oneblog-admin-ke-dao-wondershine-lu-jing&quot;&gt;方案 B — 移植 oneblog-admin 壳到 WonderShine 路径&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;做法&lt;/strong&gt;：保留 Element Plus + md-editor-v3，换 API 与路径适配器。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;优点&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;编辑器 / 文档树现成&lt;/li&gt;
+&lt;li&gt;产品完成度起点高&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;代价&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;UI 偏重（相对 Tailwind Admin）&lt;/li&gt;
+&lt;li&gt;适配层复杂，易带着 Hugo 心智债务&lt;/li&gt;
+&lt;li&gt;与 w3c「别重」的建议略冲&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;适用&lt;/strong&gt;：强依赖现有 OneBlog 后台操作习惯、能接受 Element Plus 体积时。&lt;/p&gt;
+&lt;h3 id=&quot;fang-an-c-wai-bu-git-cms-decap-tina-front-matter-cms-deng&quot;&gt;方案 C — 外部 Git CMS（Decap / Tina / Front Matter CMS 等）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;优点&lt;/strong&gt;：成熟编辑体验。&lt;br&gt;
+&lt;strong&gt;代价&lt;/strong&gt;：托管与鉴权模型、CNB 私有仓、EdgeOne Functions 接线成本不低；「主题一切配置」往往覆盖不全；动态更新仍受站点渲染模式限制。&lt;br&gt;
+&lt;strong&gt;结论&lt;/strong&gt;：非首选。&lt;/p&gt;
+&lt;h3 id=&quot;fang-an-d-shang-nuxt-wan-zheng-nuxt-ui-ying-yong-dang-hou-tai&quot;&gt;方案 D — 上 Nuxt / 完整 Nuxt UI 应用当后台&lt;/h3&gt;
+&lt;p&gt;与 w3c 明确反对的方向一致，&lt;strong&gt;排除&lt;/strong&gt;。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;6-dong-tai-geng-xin-ke-xing-xing-guan-jian&quot;&gt;6. 「动态更新」可行性（关键）&lt;/h2&gt;
+&lt;p&gt;需求里的「动态更新」容易和「免构建」绑死，需分层：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;变更类型&lt;/th&gt;
+&lt;th&gt;写到哪&lt;/th&gt;
+&lt;th&gt;读者如何立刻看到&lt;/th&gt;
+&lt;th&gt;备注&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;文章 / 文档 Markdown&lt;/td&gt;
+&lt;td&gt;CNB Git&lt;/td&gt;
+&lt;td&gt;live API / Blob mirror / 边缘按需读 Git&lt;/td&gt;
+&lt;td&gt;与现有 posts 写路径一致；勿每次 &lt;code&gt;makers deploy&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;友链、部分 data&lt;/td&gt;
+&lt;td&gt;Git JSON/TOML&lt;/td&gt;
+&lt;td&gt;前台若运行时 fetch 则近实时；若烘焙进 HTML 则要重建或 purge&lt;/td&gt;
+&lt;td&gt;设计时尽量「运行时读」&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;导航、主题色、首屏开关等 chrome&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;config.toml&lt;/code&gt; / &lt;code&gt;data.toml&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;静态 SSG 下通常要重建；或改为边缘读配置再渲染&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;这是 R1 最大坑&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CSS/脚本/主题包本身&lt;/td&gt;
+&lt;td&gt;仓库&lt;/td&gt;
+&lt;td&gt;必须部署&lt;/td&gt;
+&lt;td&gt;后台不应假装能热更主题包&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;评估建议（实现阶段再选，此处只定原则）：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;内容（R2）&lt;/strong&gt;：坚持 Git 写 + 读路径免全站构建。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;配置（R1）&lt;/strong&gt;：区分「可运行时生效的配置」与「必须进构建的配置」；后台只把前者做成「保存即生效」，后者标明「需发布站点」。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不要为了动态更新再绕一层慢 Blob&lt;/strong&gt;（w3c 已提醒）；优先 CNB raw / Contents API 或已有 live 镜像策略。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;当前卡住线上发布的 &lt;strong&gt;EdgeOne 月构建时长额度&lt;/strong&gt;，进一步说明：后台设计必须默认「保存 ≠ deploy」。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;7-markdown-bian-ji-qi-hou-xuan-qing-liang-xiang&quot;&gt;7. Markdown 编辑器候选（轻量向）&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;编辑器&lt;/th&gt;
+&lt;th&gt;形态&lt;/th&gt;
+&lt;th&gt;备注&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;md-editor-v3&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Vue&lt;/td&gt;
+&lt;td&gt;OneBlog 后台已在用，体验成熟；若方案 A 选 Vue 可直接复用习惯&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Vditor&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;框架无关&lt;/td&gt;
+&lt;td&gt;功能全，体积中等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ByteMD&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;React/Vue&lt;/td&gt;
+&lt;td&gt;相对轻，插件化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Milkdown&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;现代化&lt;/td&gt;
+&lt;td&gt;可玩性高，接入成本略高&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;继续 textarea&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;不满足 R2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;推荐：方案 A 若 Vue → &lt;code&gt;md-editor-v3&lt;/code&gt;；若坚持极简无框架 SPA → &lt;code&gt;Vditor&lt;/code&gt;。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;8-tui-jian-luo-de-lu-xian-jin-gui-hua&quot;&gt;8. 推荐落地路线（仅规划）&lt;/h2&gt;
+&lt;p&gt;分三期，避免一次做重：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Phase 0 — 定契约&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;冻结内容路径与 front matter schema（文章 / 文档库）&lt;/li&gt;
+&lt;li&gt;列出「可热更新配置」白名单 vs 「需部署配置」黑名单&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Phase 1 — MVP（优先满足 R2 + 部分 R1）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Tailwind Admin 皮肤重做 &lt;code&gt;/dashboard/&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;接入 Markdown 编辑器&lt;/li&gt;
+&lt;li&gt;API：文章 CRUD（已有）+ &lt;strong&gt;文档库 CRUD（新增）&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;站点配置：从 5 字段扩到高频项（导航、首屏文案/壁纸列表、友链入口等）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Phase 2 — 配置面与动态更新&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;data.toml&lt;/code&gt; / 主题 extra 的分组表单&lt;/li&gt;
+&lt;li&gt;读路径：内容与白名单配置走 live；减少 deploy&lt;/li&gt;
+&lt;li&gt;媒体上传（可后置）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;明确不做（初期）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Nuxt 框架、完整 WordPress 式 CMS、主题源码在线编辑、多租户&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;9-zong-fen-yu-jian-yi&quot;&gt;9. 总分与建议&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;选项&lt;/th&gt;
+&lt;th&gt;轻量&lt;/th&gt;
+&lt;th&gt;贴合 R1/R2&lt;/th&gt;
+&lt;th&gt;复用本地 OneBlog Admin&lt;/th&gt;
+&lt;th&gt;风险&lt;/th&gt;
+&lt;th&gt;建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;A. 增强现有 dashboard + Tailwind&lt;/td&gt;
+&lt;td&gt;★★★★★&lt;/td&gt;
+&lt;td&gt;★★★★&lt;/td&gt;
+&lt;td&gt;经验级&lt;/td&gt;
+&lt;td&gt;配置热更需设计&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;首选&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B. 移植 oneblog-admin&lt;/td&gt;
+&lt;td&gt;★★☆&lt;/td&gt;
+&lt;td&gt;★★★★☆&lt;/td&gt;
+&lt;td&gt;★★★★&lt;/td&gt;
+&lt;td&gt;适配债务、偏重&lt;/td&gt;
+&lt;td&gt;备选&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;C. 外部 Git CMS&lt;/td&gt;
+&lt;td&gt;★★★&lt;/td&gt;
+&lt;td&gt;★★☆&lt;/td&gt;
+&lt;td&gt;★&lt;/td&gt;
+&lt;td&gt;接线与覆盖面&lt;/td&gt;
+&lt;td&gt;不优先&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D. Nuxt 全框架后台&lt;/td&gt;
+&lt;td&gt;★&lt;/td&gt;
+&lt;td&gt;★★★&lt;/td&gt;
+&lt;td&gt;★&lt;/td&gt;
+&lt;td&gt;过重&lt;/td&gt;
+&lt;td&gt;排除&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;直接沿用 Hugo Admin&lt;/td&gt;
+&lt;td&gt;★★&lt;/td&gt;
+&lt;td&gt;★&lt;/td&gt;
+&lt;td&gt;★★★★★（仅 Hugo）&lt;/td&gt;
+&lt;td&gt;路径/模型不匹配&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;不可直接用&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;一句话建议：&lt;/strong&gt;&lt;br&gt;
+听 w3c 的——用 Tailwind Admin 思路做轻 UI；听架构的——继续 Git 写、少构建；听现状的——&lt;strong&gt;进化 OneBlog-v2 自有 &lt;code&gt;/dashboard/&lt;/code&gt;，把 OneBlog（Hugo）后台当功能与编辑器的参考实现，而不是安装包。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;10-can-kao&quot;&gt;10. 参考&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;本仓现有后台：&lt;code&gt;/dashboard/&lt;/code&gt;、&lt;code&gt;cloud-functions/api/admin/*&lt;/code&gt;、&lt;code&gt;integrations/local-dashboard.mjs&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;本仓架构说明：文档库《架构特色》、&lt;code&gt;docs/architecture-highlights.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;差距原文：文档库《OneBlog-v2相比w3c-yyds机构存在的不足》&lt;/li&gt;
+&lt;li&gt;本地 Hugo 后台：&lt;code&gt;D:\hugo-teek-private\oneblog-admin&lt;/code&gt;、&lt;code&gt;admin-frontend&lt;/code&gt;（生产：oneblogadmin.onedayxyy.cn）&lt;/li&gt;
+&lt;li&gt;本地 MDLive：&lt;code&gt;D:\mdlive&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Tailwind Admin：https://tailwind-admin.com&lt;/li&gt;
+&lt;li&gt;Headless UI：https://headlessui.com&lt;/li&gt;
+&lt;li&gt;Tailwind CSS：https://tailwindcss.com&lt;/li&gt;
+&lt;/ul&gt;
+</description></item><item><title>把 WonderShine 参考站的导航胶囊子菜单、友链页和…</title><link>https://oneblogv2.onedayxyy.cn/threads/a1b2c3d4-e5f6-4789-a012-3456789abcde/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/threads/a1b2c3d4-e5f6-4789-a012-3456789abcde/</guid><pubDate>Wed, 30 Dec 2026 22:30:00 GMT</pubDate><dc:creator>One</dc:creator><atom:summary type="text">把 WonderShine 参考站的导航胶囊子菜单、友链页和装备页接到 OneBlog-v2 了。悬停「文章 / 动态 / 朋友 / 关于」…</atom:summary><content:encoded xml:base="https://oneblogv2.onedayxyy.cn/threads/a1b2c3d4-e5f6-4789-a012-3456789abcde/">&lt;p&gt;把 WonderShine 参考站的导航胶囊子菜单、友链页和装备页接到 OneBlog-v2 了。悬停「文章 / 动态 / 朋友 / 关于」就能看到和王嘉祥大佬站同款的白色胶囊。&lt;/p&gt;
+&lt;p&gt;下一步补评论、订阅和本地搜索——主题能力其实都在，缺的是配置和内容。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/&quot;&gt;MDLive 本地验证&lt;/a&gt;&lt;/p&gt;</content:encoded></item><item><title>Git 即数据库这件事，用下来最爽的是：改一篇 Markdo…</title><link>https://oneblogv2.onedayxyy.cn/threads/b2c3d4e5-f6a7-4890-b123-456789abcdef/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/threads/b2c3d4e5-f6a7-4890-b123-456789abcdef/</guid><pubDate>Wed, 30 Dec 2026 13:10:00 GMT</pubDate><dc:creator>One</dc:creator><atom:summary type="text">Git 即数据库这件事，用下来最爽的是：改一篇 Markdown、push 一下，首页就能看到。后台 Dashboard 写回同一仓库，不再…</atom:summary><content:encoded xml:base="https://oneblogv2.onedayxyy.cn/threads/b2c3d4e5-f6a7-4890-b123-456789abcdef/">&lt;p&gt;Git 即数据库这件事，用下来最爽的是：改一篇 Markdown、push 一下，首页就能看到。后台 Dashboard 写回同一仓库，不再拆「内容仓 / 代码仓」两套心智。&lt;/p&gt;
+</content:encoded></item><item><title>OneBlog-v2相比w3c-yyds机构存在的不足</title><link>https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/vs-w3c-yyds/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/vs-w3c-yyds/</guid><pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/vs-w3c-yyds/">&lt;h2 id=&quot;oneblog-v2-xiang-bi-w3c-yyds-ji-gou-cun-zai-de-bu-zu&quot;&gt;OneBlog-v2相比w3c-yyds机构存在的不足&lt;/h2&gt;
+&lt;h2 id=&quot;chu-shi-xu-qiu&quot;&gt;初始需求&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;
+问题:
+
+王嘉祥大佬已经移植好的astro版  https://blog.jiaxiang.wang/     开源仓库：https://github.com/iWangJiaxiang/Astro-Theme-WonderShine 
+
+能否把 这个开源博客  改造成 w3c yyds架构博客（https://public.w3c.cool/）
+
+w3c yyds博客架构主要特色是：
+应该是托管在eo, cnb, 可能也用到了eo makers，或者eo kv数据库，eo边缘函数或者云函数；
+应该是支持ssr isr swr的；
+且支持免构建 实时更新的（包括更新文章或者博客后台配置后，都是实时更新）；
+且底层都是以md维护，可以存在任何位置（例如存在cnb仓库）；
+
+根据w3c原作者的描述，见如下文章链接：
+https://onedayxyy.cn/topics/kdspy （这个文章所在的目录都是描述该架构的，此架构原作者没开源，只是经常在微信群里分享了一些理念）
+
+请实现。（可以在自己电脑/d/路径下 创建 OneBlog-v2目录，然后实现对应的需求，具体key可以从我本地几个目录里共用即可；代码与内容统一进私有仓 https://cnb.cool/onedayxyy/OneBlog-v2 ）
+
+
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;astro-ssr-isr-swr-dong-tai-geng-xin-yyds&quot;&gt;astro &amp;amp; ssr-isr-swr-动态更新 yyds&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;实时动态更新  这个就吊打一切 什么构建呀 纯属浪费时间
+
+那必须的 既解决体积问题 也解决更新时效问题 还解决构建时间额度问题
+体积恒定 永远不会因为文章多而导致产物变大
+
+产物小 部署不耗时
+后台更新 更新也就不需要重新部署 双重节省构建时间额度
+
+
+部署和更新一旦快了 人就不容易烦躁 额度就绝对够用 也不至于担心发不出文章
+即使hugo的极速构建 也是达不到这种速度的，它的构建速度在这模式面前显得很疲软无力
+
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;cha-ju-zhi-chu&quot;&gt;差距之处&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;有几个坑，好像全占了
+
+主题层可以别整，别搞的王嘉祥还要适配你，
+只把内容读写弄丝滑了就行，只要后台发布和修改在cnb能立马生效就够了
+解析和渲染全交给框架和主题
+
+中间别绕blob，有blob就必定快不起来
+这就是最大坑之一
+
+
+坑二就是blob
+cnb都已经能完美解决存储了，还整blob多此一举，而且也没比cnb快
+存文档，没什么能比得上git这种，所以千万别绕到其它地方，除非用数据库
+
+
+先克隆王嘉祥，在改内容管线，主题层绝不自己做，因为你做不好
+只弄存储层和内容接线，解析和渲染主题都自带，只要让主题接上你想要的内容源
+astro默认是本地管线，外部源，astro只给接口，没直接实现，这部分要动不少东西
+
+
+
+这部分，虽然astro没直接做，但是cf做了
+动态源怎么实现参考cf的这个主题EmDash
+cf有个现成的cms主题，算是现成的参考
+EmDash是对标WP的，具备很高参考价值
+
+这个足够能帮你实现，只是它还不够极致，但能实现入门
+cf走的是大众路线
+这个可以让你不偏离基本规则和逻辑
+至少ai可以有参考
+我那个，实际上ai看不到多少东西，因为后端本来就看不到，一定会偏
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;wu-xian-ceng-ji-mu-lu&quot;&gt;无限层级目录&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;astro默认就可以无限套 基本不用太操心
+不是给你演示过万层目录 无限层目录吗
+只要是个框架 都支持多层目录，只要是个框架都支持多层目录
+市面上 还没听说过哪个框架不支持多层目录的
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;que-bo-ke-hou-tai&quot;&gt;缺博客后台&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;@w3c发言：
+
+我是复制的nuxt ui，也就是几段css，不是nuxt框架
+你要是整上nuxt框架 那就重了
+我只是从nuxt ui里挑选了一些元素css
+
+tailwindcss
+这里全都有
+https://tailwindcss.com/
+https://headlessui.com/
+
+把这个名字报给ai就够了
+https://tailwind-admin.com
+专门做后台的
+随便找一个发给ai
+
+&lt;/code&gt;&lt;/pre&gt;
+</description></item><item><title>第一条正式动态。SSG 博客也能有「朋友圈」感——感谢 Wo…</title><link>https://oneblogv2.onedayxyy.cn/threads/c3d4e5f6-a7b8-4901-c234-56789abcdef0/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/threads/c3d4e5f6-a7b8-4901-c234-56789abcdef0/</guid><pubDate>Tue, 29 Dec 2026 10:40:00 GMT</pubDate><dc:creator>One</dc:creator><atom:summary type="text">第一条正式动态。SSG 博客也能有「朋友圈」感——感谢 WonderShine 把 threads / timeline / topics…</atom:summary><content:encoded xml:base="https://oneblogv2.onedayxyy.cn/threads/c3d4e5f6-a7b8-4901-c234-56789abcdef0/">&lt;p&gt;第一条正式动态。SSG 博客也能有「朋友圈」感——感谢 WonderShine 把 threads / timeline / topics 做成一等公民。&lt;/p&gt;
+&lt;p&gt;#OneBlog折腾笔记&lt;/p&gt;
+</content:encoded></item><item><title>OneBlog-v2 架构特色：Git 即数据库 × 免配额可读 × 发文即可见</title><link>https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/architecture-highlights/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/architecture-highlights/</guid><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/architecture-highlights/">&lt;h1 id=&quot;oneblog-v2-jia-gou-te-se&quot;&gt;OneBlog-v2 架构特色&lt;/h1&gt;
+&lt;p&gt;OneBlog-v2 不是「再做一个 Hugo / Astro 站点」，而是把 &lt;a href=&quot;https://onedayxyy.cn/topics/gjonp/&quot;&gt;w3c-yyds&lt;/a&gt; 的 &lt;strong&gt;Git 即数据库&lt;/strong&gt; 理念，套上 WonderShine 风格前台，并在 EdgeOne 免费档配额现实下做了一轮工程化落地。&lt;/p&gt;
+&lt;p&gt;本文总结当前线上架构真正「有特色」的几点。&lt;/p&gt;
+&lt;h2 id=&quot;yi-ju-hua-gai-kuo&quot;&gt;一句话概括&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;内容永远在 CNB Git 里；前台默认不烧边缘函数；后台发文写入 Git 的同时刷新 Blob，刷新首页就能看见。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;te-se-1-git-cang-ku-jiu-shi-nei-rong-ku&quot;&gt;特色 1：Git 仓库就是内容库&lt;/h2&gt;
+&lt;p&gt;文章就是仓库里的 Markdown：&lt;/p&gt;
+&lt;pre class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;&lt;code class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;OneBlog-v2/
+  content/
+    articles/*.md      # 博客文章（扁平 md）
+    collections/       # 文档库
+  config.toml
+  data.toml
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;没有独立 CMS 数据库&lt;/li&gt;
+&lt;li&gt;没有「内容同步到 Blob 再建站」的专用 CI（写路径直接 &lt;code&gt;git push&lt;/code&gt;）&lt;/li&gt;
+&lt;li&gt;你可以用任何 Git 客户端改稿，也可以用站点 &lt;code&gt;/dashboard/&lt;/code&gt; 发文&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;密钥（&lt;code&gt;GIT_TOKEN&lt;/code&gt;）只在 Cloud Function 服务端使用，浏览器永远碰不到。&lt;/p&gt;
+&lt;h2 id=&quot;te-se-2-du-lu-jing-ke-yi-bi-kai-bian-yuan-han-shu-pei-e&quot;&gt;特色 2：读路径刻意避开边缘函数配额&lt;/h2&gt;
+&lt;p&gt;早期按「请求时边缘 SSR」设计时，免费档边缘函数很容易被首页、列表、静态资源请求打满（429），整站读路径一起挂。&lt;/p&gt;
+&lt;p&gt;当前读路径改成三层：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;优先级&lt;/th&gt;
+&lt;th&gt;来源&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;/api/cnb/*&lt;/code&gt; → &lt;strong&gt;Blob 实时缓存&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;发文后立刻新鲜&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;/data/posts.json&lt;/code&gt; + &lt;code&gt;/data/raw/*.md&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;部署时烘焙的静态兜底&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;（失败才报错）&lt;/td&gt;
+&lt;td&gt;不再依赖边缘 SSR&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;前台是轻量 SPA：浏览器拉 JSON / Markdown，本地渲染。边缘函数只做极少路由（如 dashboard 尾斜杠），不参与文章列表与正文读取。&lt;/p&gt;
+&lt;h2 id=&quot;te-se-3-fa-wen-ji-ke-jian-blob-shi-shi-jing-xiang&quot;&gt;特色 3：发文即可见（Blob 实时镜像）&lt;/h2&gt;
+&lt;p&gt;后台发布流程：&lt;/p&gt;
+&lt;pre class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;&lt;code class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;/dashboard 登录（Cloud Function）
+    → POST /api/admin/posts
+    → isomorphic-git clone / commit / push 到 CNB
+    → 同步 mirror 到 EdgeOne Blob
+    → 前台 /api/cnb/posts · /api/cnb/content 读 Blob
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;因此：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;不必&lt;/strong&gt;为每篇文章重新 &lt;code&gt;makers deploy&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;提示文案也不再是误导性的「约 60s CDN」——而是「实时缓存已更新，刷新首页即可」&lt;/li&gt;
+&lt;li&gt;冷启动时若 Blob 为空，Cloud Function 会用 &lt;code&gt;GIT_TOKEN&lt;/code&gt; 浅克隆 CNB 做一次 seed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;静态快照仍然保留：即便实时 API 短暂不可用，站点仍可读上一次部署的内容。&lt;/p&gt;
+&lt;h2 id=&quot;te-se-4-xie-yu-du-zhi-ze-fen-li&quot;&gt;特色 4：写与读职责分离&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;能力&lt;/th&gt;
+&lt;th&gt;运行时&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;登录 &lt;code&gt;/api/auth/login&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Cloud Function&lt;/td&gt;
+&lt;td&gt;避开边缘配额；HMAC 令牌&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;发文 / 删文 / 改站点&lt;/td&gt;
+&lt;td&gt;Cloud Function + isomorphic-git&lt;/td&gt;
+&lt;td&gt;服务端持有 &lt;code&gt;GIT_TOKEN&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;公开列表 / 正文 / 站点配置&lt;/td&gt;
+&lt;td&gt;Cloud Function 读 Blob&lt;/td&gt;
+&lt;td&gt;强一致可读，短缓存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;静态资源 / HTML 壳&lt;/td&gt;
+&lt;td&gt;EdgeOne 静态托管&lt;/td&gt;
+&lt;td&gt;零函数调用&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Middleware&lt;/td&gt;
+&lt;td&gt;仅匹配 &lt;code&gt;/dashboard&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;防止 &lt;code&gt;/*&lt;/code&gt; 匹配烧光配额&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;这是相对「全站边缘 SSR」最大的工程差异：&lt;strong&gt;可读性优先于「每次请求都直连 Git」&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;te-se-5-shi-jue-yu-jia-gou-jie-ou&quot;&gt;特色 5：视觉与架构解耦&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;视觉&lt;/strong&gt;：WonderShine 风格（排版、卡片、配色）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;架构&lt;/strong&gt;：Git 即数据库（站点仓即内容仓）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;宿主&lt;/strong&gt;：腾讯云 EdgeOne Makers（Pages + Cloud Functions + Blob）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;主题与内容同仓：&lt;code&gt;onedayxyy/OneBlog-v2&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;he-chang-jian-fang-an-de-dui-bi&quot;&gt;和常见方案的对比&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;方案&lt;/th&gt;
+&lt;th&gt;内容变更后&lt;/th&gt;
+&lt;th&gt;免费档风险&lt;/th&gt;
+&lt;th&gt;内容形态&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;传统 SSG（Hugo/Hexo）&lt;/td&gt;
+&lt;td&gt;必须构建部署&lt;/td&gt;
+&lt;td&gt;低（纯静态）&lt;/td&gt;
+&lt;td&gt;构建产物&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;全量边缘 SSR 直读 Git&lt;/td&gt;
+&lt;td&gt;秒级可见&lt;/td&gt;
+&lt;td&gt;高（函数配额）&lt;/td&gt;
+&lt;td&gt;原汁 Markdown&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;WonderShine 官方按需渲染&lt;/td&gt;
+&lt;td&gt;常需 CI 同步到对象存储&lt;/td&gt;
+&lt;td&gt;中&lt;/td&gt;
+&lt;td&gt;Markdown → 存储&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;OneBlog-v2（当前）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;发文写 Git + Blob，刷新即见&lt;/td&gt;
+&lt;td&gt;低（读不走边缘）&lt;/td&gt;
+&lt;td&gt;原汁 Markdown + 双缓存&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;ni-zen-me-yong&quot;&gt;你怎么用&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;打开 &lt;code&gt;/dashboard/&lt;/code&gt;，用控制台配置的 &lt;code&gt;ADMIN_PASSWORD&lt;/code&gt; 登录&lt;/li&gt;
+&lt;li&gt;写 Markdown →「发布到 CNB」&lt;/li&gt;
+&lt;li&gt;打开首页 / 文章页刷新即可&lt;/li&gt;
+&lt;li&gt;也可以直接在仓库 &lt;a href=&quot;https://cnb.cool/onedayxyy/OneBlog-v2&quot;&gt;OneBlog-v2&lt;/a&gt; 改 &lt;code&gt;content/articles/*.md&lt;/code&gt;；若只改 Git、未走后台，可再发一文触发镜像，或重新 &lt;code&gt;npm run deploy&lt;/code&gt; 烘焙静态层&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;ben-de-yu-bu-shu&quot;&gt;本地与部署&lt;/h2&gt;
+&lt;pre class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; run &lt;span class=&quot;token function&quot;&gt;sync&lt;/span&gt;     &lt;span class=&quot;token comment&quot;&gt;# 从 CNB 烘焙 public/data&lt;/span&gt;
+&lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; run deploy   &lt;span class=&quot;token comment&quot;&gt;# sync + edgeone makers deploy&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;环境变量见仓库根目录 &lt;code&gt;README.md&lt;/code&gt;：&lt;code&gt;GIT_TOKEN&lt;/code&gt;、&lt;code&gt;ADMIN_PASSWORD&lt;/code&gt;、&lt;code&gt;JWT_SECRET&lt;/code&gt; 等。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;strong&gt;小结：&lt;/strong&gt; OneBlog-v2 的特色不在「又一个博客主题」，而在 &lt;strong&gt;把 Git 当真数据库的同时，用静态兜底 + Blob 实时层扛住免费档配额&lt;/strong&gt;——既能原地改 Markdown，又能在不重新部署站点的情况下让读者立刻看到新文章。&lt;/p&gt;
+</description></item><item><title>OneBlog~一个简约、唯美、丝滑且强大的文档库 + 博客二合一的个人独立博客</title><link>https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/oneblog-intro/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/oneblog-intro/</guid><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/oneblog-intro/">&lt;h2 id=&quot;oneblog-yi-ge-jian-yue-wei-mei-si-hua-qie-qiang-da-de-wen-dang-ku-bo-ke-er-he-yi-de-ge-ren-du-li-bo-ke&quot;&gt;OneBlog~一个简约、唯美、丝滑且强大的文档库 + 博客二合一的个人独立博客&lt;/h2&gt;
+&lt;h2 id=&quot;ban-quan&quot;&gt;版权&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;次项目是在上游  &lt;a href=&quot;https://wiki.xxdevops.cn/&quot;&gt;余温&lt;/a&gt;大佬开发的  &lt;a href=&quot;https://cnb.cool/yuwen-gueen/hugo-teeker-theme&quot;&gt;Hugo Teek / RouxZhee&lt;/a&gt; 主题能力之上 二开的，增加了&lt;strong&gt;在线&lt;/strong&gt;可视化运维后台（基于 &lt;a href=&quot;https://github.com/kok7/primeedge-admin&quot;&gt;PrimeEdge Admin&lt;/a&gt; 适配,把后台部署在了eo Makers项目上），使用户可以在浏览器中编辑 Markdown、调整站点配置、上传媒体，而无需在本机安装 Hugo 或手工改 Git。&lt;/p&gt;
+&lt;p&gt;感谢&lt;a href=&quot;https://wiki.xxdevops.cn/&quot;&gt;余温&lt;/a&gt;大佬开发的优秀项目❤️❤️❤️（也感谢&lt;a href=&quot;https://kok.plus/&quot;&gt;KOK大佬&lt;/a&gt;贡献的基于EO的博客后台）&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;::: tip 这里说下关于oneblog项目的迭代历程：&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://doc.xugaoyi.com/&quot;&gt;vdoing博客&lt;/a&gt;（基于vuepress，&lt;a href=&quot;https://xugaoyi.com/&quot;&gt;Evan大佬&lt;/a&gt;开发）--&amp;gt;&lt;a href=&quot;https://vp.teek.top/&quot;&gt;teek博客&lt;/a&gt;（基于vitepress，&lt;a href=&quot;https://notes.teek.top/&quot;&gt;天客大佬&lt;/a&gt;开发）--&amp;gt;&lt;a href=&quot;https://wiki.xxdevops.cn/&quot;&gt;RouxZhee博客&lt;/a&gt;（基于hugo，  &lt;a href=&quot;https://wiki.xxdevops.cn/&quot;&gt;余温&lt;/a&gt;大佬开发）--&amp;gt;&lt;a href=&quot;https://onedayxyy.cn/&quot;&gt;oneblog博客&lt;/a&gt;（基于RouxZhee博客二开，&lt;a href=&quot;https://onedayxyy.cn/&quot;&gt;one菜鸡&lt;/a&gt;二开）。（这一路走来实属不易哈哈哈🤣🤣🤣）&lt;/p&gt;
+&lt;p&gt;:::&lt;/p&gt;
+&lt;h2 id=&quot;zui-zhong-xiao-guo&quot;&gt;最终效果&lt;/h2&gt;
+&lt;p&gt;按我的手把手文档来做，你将快速拥有一个和我一样丝滑的博客哦。😊😊😊&lt;/p&gt;
+&lt;p&gt;https://onedayxyy.cn/&lt;/p&gt;
+&lt;p&gt;首页效果：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://oneimg.onedayxyy.cn/images/image-20260815102346.avif&quot; alt=&quot;image-20260815102346.avif&quot; data-original=&quot;https://oneimg.onedayxyy.cn/images/image-20260815102346.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;在线博客后台：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://oneimg.onedayxyy.cn/images/image-20260726091544.avif&quot; alt=&quot;&quot; title=&quot;2558x1377&quot; data-original=&quot;https://oneimg.onedayxyy.cn/images/image-20260726091544.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;qian-yan&quot;&gt;前言&lt;/h2&gt;
+&lt;h3 id=&quot;wei-shen-me-yao-zuo-ge-ren-du-li-bo-ke&quot;&gt;为什么要做个人独立博客&lt;/h3&gt;
+&lt;p&gt;以下是自己关于&lt;code&gt;为什么要做个人独立博客?&lt;/code&gt;的看法：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;能玩个人独立站点的，初衷就是脱离其他平台，第三方平台限制太大了，数据无法完全有掌控。&lt;/li&gt;
+&lt;li&gt;能折腾博客，一般也是对个人站点会感兴趣的，觉得拥有一个独立域名站点的感觉很酷。&lt;/li&gt;
+&lt;li&gt;让别人拿着我写的文档保准出效果，避免踩坑。&lt;/li&gt;
+&lt;li&gt;热爱分享、传播、开源。&lt;/li&gt;
+&lt;li&gt;记录博客的人，多半也是孤独的人吧。&lt;/li&gt;
+&lt;li&gt;每更新一次博客，就像在精心打理着自己的小庄园。&lt;/li&gt;
+&lt;li&gt;个人博客，不止是技术的记录，也是生活，更是人生。&lt;/li&gt;
+&lt;li&gt;至于能一直更新文章的，很少，但始终会有一部分人去做的，这也是个人站点存在的意义。不看重阅读量，只是静悄悄地存在哪里。偶尔被分享，就感觉很不错了。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;kai-fa-yuan-ze&quot;&gt;开发原则&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;一切以&lt;code&gt;大道至简&lt;/code&gt;为原则，拒绝任何形式的花里胡哨;&lt;/li&gt;
+&lt;li&gt;体验丝滑、性能强悍、功能完整、持续迭代；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;shi-he-shei-bu-tai-shi-he-shei&quot;&gt;适合谁 / 不太适合谁&lt;/h3&gt;
+&lt;p&gt;🟢适合&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;对拥有独立备案站特别感兴趣；&lt;/li&gt;
+&lt;li&gt;这个博客是给那些折腾过一些博客（例如csdn、博客园、hexo、wordpress、halo等等），最终想安安静静写博客的人的；&lt;/li&gt;
+&lt;li&gt;喜欢 Markdown，想把笔记做成「别人能复现」的文档；&lt;/li&gt;
+&lt;li&gt;喜欢这种集文档库和博客于一身的站点方案的人；&lt;/li&gt;
+&lt;li&gt;希望有后台，又不想放弃 Git / 静态站可控性；&lt;/li&gt;
+&lt;li&gt;了解并喜爱 CNB + EdgeOne 这类云原生流水线；&lt;/li&gt;
+&lt;li&gt;对博客的样式体验、性能体验、优秀架构等有要求且喜欢折腾博客的人；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;🟢建议先想清楚&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;不适合 对本博客理念都不感兴趣的人的；&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;不适合 不想折腾博客的人的；&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;没有备案域名，很多国内 CDN / 边缘能力会受限；&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;如果只想「三分钟主题博客」、完全不想碰仓库与配置，可能更适合纯托管式产品；&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;OneBlog 的爽点在于：&lt;strong&gt;长期可维护 + 可迁移 + 可扩展&lt;/strong&gt;，不是「零配置玩具站」。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;::: details 扩展&lt;/p&gt;
+&lt;p&gt;做博客这件事，我折腾过很久。&lt;/p&gt;
+&lt;p&gt;从 VuePress 的 vdoing，到 VitePress 的 Teek，再到 Hugo 的 RouxZhee，一路换引擎、换主题、换部署方式。每一次「看起来更香」，背后都是：本机环境、手工改 Git、改完等构建、构建完再看效果。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;OneBlog&lt;/strong&gt; 就是在这条路上长出来的答案：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;前台继续吃 Hugo 静态站的性能与文档型体验；&lt;/li&gt;
+&lt;li&gt;后台补上「浏览器里就能写稿、改配置、传图」；&lt;/li&gt;
+&lt;li&gt;内容仍然落在 Markdown / Git 里——可追溯、可备份、不被 CMS 数据库锁死。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;一句话：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;个人博客不止是技术记录，也是生活，更是人生。用静态知识库，把踩过的坑写成别人能复现的文档。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;如果你也想拥有一个「能长期养」的独立站，这篇推文就是给你的。&lt;/p&gt;
+&lt;p&gt;:::&lt;/p&gt;
+&lt;h2 id=&quot;yi-xiang-mu-jian-jie&quot;&gt;一、项目简介&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;OneBlog&lt;/strong&gt; 是一款简约、唯美、丝滑且强大的&lt;strong&gt;文档库 + 博客二合一&lt;/strong&gt;站点方案。&lt;/p&gt;
+&lt;p&gt;它在上游 &lt;a href=&quot;https://cnb.cool/yuwen-gueen/hugo-teeker-theme&quot;&gt;Hugo Teek / RouxZhee&lt;/a&gt; 主题能力之上二次开发，并接入基于 EdgeOne 的可视化运维后台（致谢 &lt;a href=&quot;https://github.com/kok7/primeedge-admin&quot;&gt;KOK / PrimeEdge Admin&lt;/a&gt; 相关能力），让你可以：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;在浏览器中编辑 Markdown；&lt;/li&gt;
+&lt;li&gt;调整站点配置与菜单；&lt;/li&gt;
+&lt;li&gt;上传媒体资源；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;无需本机安装 Hugo，也不必每次手改 Git。&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;定位&lt;/td&gt;
+&lt;td&gt;文档型静态博客 + 在线运维后台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;前台&lt;/td&gt;
+&lt;td&gt;Hugo Extended + Hugo Teek 主题&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;后台&lt;/td&gt;
+&lt;td&gt;EdgeOne Pages Functions + Vue3 管理端&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内容真源&lt;/td&gt;
+&lt;td&gt;Markdown + TOML，Git 托管（CNB）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;发布&lt;/td&gt;
+&lt;td&gt;CNB CI 构建 → 静态产物 → EdgeOne 边缘分发&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Demo&lt;/td&gt;
+&lt;td&gt;https://onedayxyy.cn/&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;🟢迭代脉络&lt;/p&gt;
+&lt;pre class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;&lt;code class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;vdoing（VuePress）
+  → Teek（VitePress）
+    → RouxZhee（Hugo）
+      → OneBlog（RouxZhee 二开 + 在线后台）
+&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;这一路走来并不轻松，但也正因为踩过坑，才更清楚：什么值得保留，什么必须补上。😊😊😊&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;er-gong-neng-te-se&quot;&gt;二、功能特色&lt;/h2&gt;
+&lt;h3 id=&quot;1-wen-dang-ku-yu-bo-ke-yi-tao-zhan-dian-gao-ding&quot;&gt;1. 文档库与博客，一套站点搞定&lt;/h3&gt;
+&lt;p&gt;同一套站点里，你可以同时拥有：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;专题文档&lt;/strong&gt;：侧栏导航、体系化知识库；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;博客文章流&lt;/strong&gt;：首页预览、归档、分类标签；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;朋友圈 / 说说&lt;/strong&gt;：轻量动态，和生活记录分开存放。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;不是「只能写长文」或「只能写笔记」，而是按内容形态各归其位。&lt;/p&gt;
+&lt;h3 id=&quot;2-zhen-zheng-neng-yong-de-zai-xian-hou-tai&quot;&gt;2. 真正能用的在线后台&lt;/h3&gt;
+&lt;p&gt;OneBlog 的核心增量，是&lt;strong&gt;随时随地可运维&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;发布 / 更新文章与文档；&lt;/li&gt;
+&lt;li&gt;配置站点外观、菜单、模块开关；&lt;/li&gt;
+&lt;li&gt;管理友链、赞助、封面、公告等；&lt;/li&gt;
+&lt;li&gt;支持图床上传（OneImg / 七牛等按需接入）；&lt;/li&gt;
+&lt;li&gt;移动端也有轻量写稿入口。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;出差、摸鱼、临时改一句文案——打开后台就行。&lt;/p&gt;
+&lt;h3 id=&quot;3-markdown-reng-shi-wei-yi-zhen-yuan&quot;&gt;3. Markdown 仍是唯一真源&lt;/h3&gt;
+&lt;p&gt;后台再方便，数据也不进「黑盒数据库」。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;改动写入 Markdown / 配置文件；&lt;/li&gt;
+&lt;li&gt;通过 Git 提交并触发构建；&lt;/li&gt;
+&lt;li&gt;线上跑的是纯静态产物。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这意味着：版本可追溯、仓库可备份、迁移不慌，长期拥有感更强。&lt;/p&gt;
+&lt;h3 id=&quot;4-yue-du-ti-yan-pian-si-hua&quot;&gt;4. 阅读体验偏「丝滑」&lt;/h3&gt;
+&lt;p&gt;文档型主题该有的，尽量都给齐：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;深色模式与响应式布局；&lt;/li&gt;
+&lt;li&gt;VitePress 风格容器语法转换；&lt;/li&gt;
+&lt;li&gt;代码块折叠、复制、移动端横滑体验优化；&lt;/li&gt;
+&lt;li&gt;FlexSearch 站内全文检索；&lt;/li&gt;
+&lt;li&gt;文档侧栏 + 专题结构，适合长期维护的技术笔记。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;5-ping-lun-yu-mei-ti-an-xu-jie-ru&quot;&gt;5. 评论与媒体按需接入&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;评论&lt;/strong&gt;：Twikoo（自建 / 独立服务均可）；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;图床&lt;/strong&gt;：OneImg 或七牛等对象存储 + CDN；&lt;/li&gt;
+&lt;li&gt;前台保持静态可缓存，周边能力按需插拔。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;6-ti-jiao-ji-gou-jian-gou-jian-ji-shang-xian&quot;&gt;6. 提交即构建，构建即上线&lt;/h3&gt;
+&lt;p&gt;本地与 CI 走同一套数据管线，大致包括：&lt;/p&gt;
+&lt;p&gt;配置合并 → frontmatter / 侧栏 / 索引处理 → VitePress 语法转换 → 文档分析 → 搜索索引 → Hugo 输出静态站。&lt;/p&gt;
+&lt;p&gt;写完推上去，剩下交给流水线。&lt;/p&gt;
+&lt;h3 id=&quot;7-kai-yuan-ke-ke-long-chi-xu-die-dai&quot;&gt;7. 开源可克隆，持续迭代&lt;/h3&gt;
+&lt;p&gt;公开仓库可直接克隆部署；作者侧会持续迭代体验与稳定性。&lt;br&gt;
+你不是买一个「封装死」的产品，而是拿一套能看懂、能改、能养的工作流。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&quot;san-fang-an-jia-gou&quot;&gt;三、方案架构&lt;/h2&gt;
+&lt;h3 id=&quot;1-fen-ceng-shi-jiao&quot;&gt;1. 分层视角&lt;/h3&gt;
+&lt;pre class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;&lt;code class=&quot;language-text&quot; data-lang=&quot;text&quot;&gt;┌─────────────────────────────────────────────────────────┐
+│  ① 内容仓库（Git / CNB）                                 │
+│     Markdown 文章 · 说说 · TOML 菜单 / 主题配置           │
+└───────────────────────────┬─────────────────────────────┘
+                            │ 后台 Git API / 本地 push
+┌───────────────────────────▼─────────────────────────────┐
+│  ② 构建发布（CNB CI）                                    │
+│     make build-docker → Hugo public                      │
+│     → 推送公共静态产物仓库（dist）                         │
+└───────────────────────────┬─────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        ▼                                       ▼
+┌───────────────────┐                 ┌─────────────────────┐
+│ ③ 站点前台         │                 │ ④ 周边能力           │
+│ EdgeOne 边缘分发   │                 │ OneBlog Admin        │
+│ Hugo Teek 渲染     │                 │ JWT + KV 登录态      │
+│ FlexSearch / UI    │                 │ OneImg / 七牛图床    │
+│ onedayxyy.cn       │                 │ Twikoo 评论          │
+└───────────────────┘                 │ oneblogadmin.*       │
+                                      └─────────────────────┘
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;2-yu-ming-gui-hua-shi-li&quot;&gt;2. 域名规划示例&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;角色&lt;/th&gt;
+&lt;th&gt;示例域名&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;博客前台&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;onedayxyy.cn&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;运维后台&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;oneblogadmin.onedayxyy.cn&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;图床 CDN&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;oneimg.onedayxyy.cn&lt;/code&gt;（或自建七牛域名）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;3-shu-ju-liu-yi-ju-hua&quot;&gt;3. 数据流一句话&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;写稿（本机或后台）→ 落入 Git → CI 打成静态站 → CDN 边缘分发；评论与图床走独立服务，前台保持纯静态。&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;说明：当前推荐链路是「CNB 构建产物 + EdgeOne 边缘分发」。历史上也有 EO + COS 等方案文档，可按自己的存储习惯选择，不必被某一篇旧教程绑死。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;si-bu-shu&quot;&gt;四、部署&lt;/h2&gt;
+&lt;p&gt;见详细部署文档。&lt;/p&gt;
+&lt;h2 id=&quot;wu-zhi-xie&quot;&gt;五、致谢&lt;/h2&gt;
+&lt;p&gt;OneBlog 站在前人肩膀上：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://wiki.xxdevops.cn/&quot;&gt;余温&lt;/a&gt; —— Hugo Teek / RouxZhee&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://notes.teek.top/&quot;&gt;天客&lt;/a&gt; —— VitePress Teek&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://xugaoyi.com/&quot;&gt;Evan&lt;/a&gt; —— VuePress vdoing&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://kok.plus/&quot;&gt;KOK&lt;/a&gt; —— 基于 EdgeOne 的博客后台思路与实践&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://image.js.cn/&quot;&gt;W3C&lt;/a&gt; —— 提供了 cnb、eo、eo 边缘函数等博客部署新架构&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;感谢开源，也欢迎你 fork、提问题、一起把体验打磨得更丝滑。&lt;/p&gt;
+&lt;h2 id=&quot;guan-yu-wo&quot;&gt;关于我&lt;/h2&gt;
+&lt;p&gt;我的博客主旨：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;排版美观，语言精炼；&lt;/li&gt;
+&lt;li&gt;文档即手册，步骤明细，拒绝埋坑，提供源码；&lt;/li&gt;
+&lt;li&gt;本人实战文档都是亲测成功的，各位小伙伴在实际操作过程中如有什么疑问，可随时联系本人帮您解决问题，让我们一起进步！&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;🍀 个人网站：https://onedayxyy.cn/&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://oneimg.onedayxyy.cn/images/image-20260720222507.avif&quot; alt=&quot;&quot; title=&quot;2558x1377&quot; data-original=&quot;https://oneimg.onedayxyy.cn/images/image-20260720222507.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;🍀 微信二维码&lt;/p&gt;
+&lt;p&gt;x2675263825 （舍得）， qq：2675263825。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.onedayxyy.cn/images/image-20230107215114763-1694437284994-1-1697348761221-1-1697407921190-1-1697636582091-3-1698965093137-1.avif&quot; alt=&quot;image-20230107215114763&quot; title=&quot;534x526&quot; data-original=&quot;https://img.onedayxyy.cn/images/image-20230107215114763-1694437284994-1-1697348761221-1-1697407921190-1-1697636582091-3-1698965093137-1.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;🍀 微信公众号&lt;/p&gt;
+&lt;p&gt;《云原生架构师实战》&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.onedayxyy.cn/images/image-20230107215126971-1694437284994-2-1697348761222-2-1697407921191-2-1697636582091-2-1698965093137-2.avif&quot; alt=&quot;image-20230107215126971&quot; title=&quot;531x530&quot; data-original=&quot;https://img.onedayxyy.cn/images/image-20230107215126971-1694437284994-2-1697348761222-2-1697407921191-2-1697636582091-2-1698965093137-2.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;🍀 csdn&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://blog.csdn.net/weixin_39246554?spm=1010.2135.3001.5421&quot;&gt;https://blog.csdn.net/weixin_39246554?spm=1010.2135.3001.5421&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.onedayxyy.cn/images/image-20230107215149885-1694437284994-4-1697348761222-3-1697407921191-3-1697636582091-5-1698965093137-3.avif&quot; alt=&quot;image-20230107215149885&quot; title=&quot;1853x889&quot; data-original=&quot;https://img.onedayxyy.cn/images/image-20230107215149885-1694437284994-4-1697348761222-3-1697407921191-3-1697636582091-5-1698965093137-3.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;🍀 知乎&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.zhihu.com/people/foryouone&quot;&gt;https://www.zhihu.com/people/foryouone&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.onedayxyy.cn/images/image-20230107215203185-1694437284994-5-1697348761222-5-1697407921191-5-1697636582091-6-1698965093137-5.avif&quot; alt=&quot;image-20230107215203185&quot; title=&quot;1851x871&quot; data-original=&quot;https://img.onedayxyy.cn/images/image-20230107215203185-1694437284994-5-1697348761222-5-1697407921191-5-1697636582091-6-1698965093137-5.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;zui-hou&quot;&gt;最后&lt;/h2&gt;
+&lt;p&gt;如果你还有疑惑，可以去我的网站查看更多内容或者联系我帮忙查看。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://onedayxyy.cn/&quot;&gt;One(opens new window)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果你有更好的方式，评论区留言告诉我。谢谢！&lt;/p&gt;
+&lt;p&gt;好了，本次就到这里了，感谢大家阅读，最后祝大家生活快乐，每天都过的有意义哦，我们下期见！&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.onedayxyy.cn/images/image-20231210152230.avif&quot; alt=&quot;&quot; title=&quot;1234x820&quot; data-original=&quot;https://img.onedayxyy.cn/images/image-20231210152230.avif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;结束。&lt;/p&gt;
+</description></item><item><title>MDLive 本地验证</title><link>https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/</guid><pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/">&lt;p&gt;这是 &lt;strong&gt;MDLive&lt;/strong&gt; 通过 Cloud Function + git push 写入的文章。&lt;/p&gt;
+&lt;p&gt;架构：Git 即数据库，边缘实时渲染，无构建流水线。&lt;/p&gt;
+</description></item><item><title>为什么要做个人独立博客</title><link>https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/why-personal-blog/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/why-personal-blog/</guid><pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/why-personal-blog/">&lt;blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;能玩个人独立站点的，初衷就是脱离其他平台，第三方平台限制太大了，数据无法完全有掌控。&lt;/li&gt;
+&lt;li&gt;能折腾博客，一般也是对个人站点会感兴趣的，觉得拥有一个独立域名站点的感觉很酷。&lt;/li&gt;
+&lt;li&gt;让别人拿着我写的文档保准出效果，避免踩坑。&lt;/li&gt;
+&lt;li&gt;热爱分享、传播、开源。&lt;/li&gt;
+&lt;li&gt;记录博客的人，多半也是孤独的人吧。&lt;/li&gt;
+&lt;li&gt;每更新一次博客，就像在精心打理着自己的小庄园。&lt;/li&gt;
+&lt;li&gt;个人博客，不止是技术的记录，也是生活，更是人生。&lt;/li&gt;
+&lt;li&gt;至于能一直更新文章的，很少，但始终会有一部分人去做的，这也是个人站点存在的意义。不看重阅读量，只是静悄悄地存在哪里。偶尔被分享，就感觉很不错了。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;
+</description></item><item><title>把踩过的坑、做过的取舍沉淀成文字</title><link>https://oneblogv2.onedayxyy.cn/articles/b4345059-2fd3-4bb8-ad22-b314272337d3/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/articles/b4345059-2fd3-4bb8-ad22-b314272337d3/</guid><pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/articles/b4345059-2fd3-4bb8-ad22-b314272337d3/">&lt;p&gt;组织是管理成员和资源的命名空间，创建仓库前需先创建组织。仓库用于托管代码并管理云原生构建流水线配置。&lt;/p&gt;
+&lt;h2 id=&quot;1-创建组织&quot;&gt;1. 创建组织&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建组织&lt;/code&gt;，填写组织名称及描述后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;2-创建仓库&quot;&gt;2. 创建仓库&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建仓库&lt;/code&gt;，选择所属组织、填写仓库名称，按需选择公开权限后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;3-初始化仓库&quot;&gt;3. 初始化仓库&lt;/h2&gt;
+&lt;p&gt;推荐直接在云原生开发环境中初始化仓库，无需本地配置 Git：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;迁移已有仓库&lt;/strong&gt;：在云原生开发环境的欢迎页面粘贴旧仓库地址，一键完成迁移&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;新建文件&lt;/strong&gt;：直接在网页上创建 README 等文件&lt;/li&gt;
+&lt;/ul&gt;
+</description></item><item><title>记录工程实践、架构选型与踩坑经验。</title><link>https://oneblogv2.onedayxyy.cn/articles/be0227f0/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/articles/be0227f0/</guid><pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/articles/be0227f0/">&lt;p&gt;组织是管理成员和资源的命名空间，创建仓库前需先创建组织。仓库用于托管代码并管理云原生构建流水线配置。&lt;/p&gt;
+&lt;h2 id=&quot;1-创建组织&quot;&gt;1. 创建组织&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建组织&lt;/code&gt;，填写组织名称及描述后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;2-创建仓库&quot;&gt;2. 创建仓库&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建仓库&lt;/code&gt;，选择所属组织、填写仓库名称，按需选择公开权限后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;3-初始化仓库&quot;&gt;3. 初始化仓库&lt;/h2&gt;
+&lt;p&gt;推荐直接在云原生开发环境中初始化仓库，无需本地配置 Git：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;迁移已有仓库&lt;/strong&gt;：在云原生开发环境的欢迎页面粘贴旧仓库地址，一键完成迁移&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;新建文件&lt;/strong&gt;：直接在网页上创建 README 等文件&lt;/li&gt;
+&lt;/ul&gt;
+</description></item><item><title>创建你的第一个仓库</title><link>https://oneblogv2.onedayxyy.cn/articles/4b1102ba/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/articles/4b1102ba/</guid><pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/articles/4b1102ba/">&lt;h2 id=&quot;document&quot;&gt;1. 创建组织&lt;/h2&gt;
+&lt;p&gt;单击右上角的 &lt;code&gt;＋&lt;/code&gt;，选择&lt;code&gt;创建组织&lt;/code&gt;，填写组织名称及相关描述后，单击&lt;code&gt;创建&lt;/code&gt;即可完成组织创建。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://docs.cnb.cool/images/quick-start/create-group.zh.png&quot; alt=&quot;创建组织&quot; data-original=&quot;https://docs.cnb.cool/images/quick-start/create-group.zh.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;document2&quot;&gt;2. 创建仓库&lt;/h2&gt;
+&lt;p&gt;单击右上角的 &lt;code&gt;＋&lt;/code&gt;，选择&lt;code&gt;创建仓库&lt;/code&gt;，选择仓库的归属组织、填写仓库名称，并按需选择仓库的公开性后，单击&lt;code&gt;创建&lt;/code&gt;即可完成仓库创建。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://docs.cnb.cool/images/quick-start/create-repo.zh.png&quot; alt=&quot;创建仓库&quot; data-original=&quot;https://docs.cnb.cool/images/quick-start/create-repo.zh.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;document3&quot;&gt;3. 初始化仓库&lt;/h2&gt;
+&lt;p&gt;您可以选择以下任一方式完成仓库的初始化。&lt;/p&gt;
+&lt;h3 id=&quot;3-1-云端快速初始化-推荐&quot;&gt;3.1 云端快速初始化（推荐）&lt;/h3&gt;
+&lt;p&gt;您可以在云原生开发中执行相关命令迁移仓库，或直接新建文件来完成仓库的初始化。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://docs.cnb.cool/images/quick-start/workspace.zh.png&quot; alt=&quot;云端快速初始化&quot; data-original=&quot;https://docs.cnb.cool/images/quick-start/workspace.zh.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;h3 id=&quot;3-2-本地初始化&quot;&gt;3.2 本地初始化&lt;/h3&gt;
+&lt;p&gt;可以通过裸库迁移、分支迁移、空仓初始化中任一方式来完成初始化。具体命令可在目标仓库查看，界面如下：&lt;/p&gt;
+</description></item><item><title>记录工程实践、架构选型与踩坑经验。</title><link>https://oneblogv2.onedayxyy.cn/articles/3bf75236-2a5d-481d-9379-720a912d775b/</link><guid isPermaLink="true">https://oneblogv2.onedayxyy.cn/articles/3bf75236-2a5d-481d-9379-720a912d775b/</guid><pubDate>Wed, 23 Sep 2026 00:00:00 GMT</pubDate><dc:creator>One</dc:creator><description xml:base="https://oneblogv2.onedayxyy.cn/articles/3bf75236-2a5d-481d-9379-720a912d775b/">&lt;p&gt;组织是管理成员和资源的命名空间，创建仓库前需先创建组织。仓库用于托管代码并管理云原生构建流水线配置。&lt;/p&gt;
+&lt;h2 id=&quot;1-创建组织&quot;&gt;1. 创建组织&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建组织&lt;/code&gt;，填写组织名称及描述后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;2-创建仓库&quot;&gt;2. 创建仓库&lt;/h2&gt;
+&lt;p&gt;单击右上角 &lt;code&gt;＋&lt;/code&gt;，选择 &lt;code&gt;创建仓库&lt;/code&gt;，选择所属组织、填写仓库名称，按需选择公开权限后单击 &lt;code&gt;创建&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id=&quot;3-初始化仓库&quot;&gt;3. 初始化仓库&lt;/h2&gt;
+&lt;p&gt;推荐直接在云原生开发环境中初始化仓库，无需本地配置 Git：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;迁移已有仓库&lt;/strong&gt;：在云原生开发环境的欢迎页面粘贴旧仓库地址，一键完成迁移&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;新建文件&lt;/strong&gt;：直接在网页上创建 README 等文件&lt;/li&gt;
+&lt;/ul&gt;
+</description></item></channel></rss>

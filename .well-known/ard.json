@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:oneblogv2.onedayxyy.cn:blog:zh-CN",
+      "displayName": "One - AI 索引 (中文)",
+      "description": "WonderShine Astro × Git 即数据库 · 发文即可见",
+      "type": "application/json",
+      "data": {
+        "language": "zh-CN",
+        "index": "https://oneblogv2.onedayxyy.cn/llms.txt",
+        "fullText": "https://oneblogv2.onedayxyy.cn/llms-full.txt",
+        "sitemap": "https://oneblogv2.onedayxyy.cn/sitemap.xml"
+      },
+      "representativeQueries": [
+        "在One上可以读到哪些内容？",
+        "在哪里可以查看One的文章全文？"
+      ]
+    }
+  ]
+}

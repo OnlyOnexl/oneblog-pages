@@ -1,0 +1,32 @@
+# One
+
+> WonderShine Astro × Git 即数据库 · 发文即可见
+
+作者 [One](https://oneblogv2.onedayxyy.cn/about/)
+
+作者简介 科技与文艺一把抓 · WonderShine Astro × Git 即数据库
+
+## 站点导航
+
+- [首页](https://oneblogv2.onedayxyy.cn/)
+- [归档](https://oneblogv2.onedayxyy.cn/articles/)
+- [文档库](https://oneblogv2.onedayxyy.cn/collections/)
+- [动态](https://oneblogv2.onedayxyy.cn/threads/)
+- [时间线](https://oneblogv2.onedayxyy.cn/timeline/)
+- [话题](https://oneblogv2.onedayxyy.cn/topics/)
+- [关于](https://oneblogv2.onedayxyy.cn/about/)
+- [站点地图](https://oneblogv2.onedayxyy.cn/sitemap.xml)
+- [全文合集](https://oneblogv2.onedayxyy.cn/llms-full.txt)
+
+## 推荐与近期文章
+
+- [轻量博客后台选型评估](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/) ([Markdown](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/admin-backend-eval/index.md)) — 对照 w3c 建议与现有 OneBlog / OneBlog-v2 后台，评估轻量后台方案：主题配置、文章/文档库编辑、Markdown 体验与动态更新。
+- [OneBlog-v2相比w3c-yyds机构存在的不足](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/vs-w3c-yyds/) ([Markdown](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/vs-w3c-yyds/index.md)) — 对照 w3c-yyds 架构目标，梳理 OneBlog-v2 当前在实时更新、Blob 绕路、主题层边界等方面的差距。
+- [OneBlog-v2 架构特色：Git 即数据库 × 免配额可读 × 发文即可见](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/architecture-highlights/) ([Markdown](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/architecture-highlights/index.md)) — 梳理 OneBlog-v2 相对传统静态博客 / 全量边缘 SSR 的取舍：CNB 内容中枢、静态兜底、Blob 实时缓存、Cloud Function 写回。
+- [OneBlog~一个简约、唯美、丝滑且强大的文档库 + 博客二合一的个人独立博客](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/oneblog-intro/) ([Markdown](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/oneblog-intro/index.md)) — 一个简约、唯美、丝滑且强大的文档库 + 博客二合一的个人独立博客
+- [MDLive 本地验证](https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/) ([Markdown](https://oneblogv2.onedayxyy.cn/articles/mdlive-smoke-test/index.md)) — 从 dashboard 写入 CNB
+- [为什么要做个人独立博客](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/why-personal-blog/) ([Markdown](https://oneblogv2.onedayxyy.cn/collections/oneblog-v2-handbook/why-personal-blog/index.md)) — 每更新一次博客，就像在精心打理着自己的小庄园
+
+---
+
+本站使用 [WonderShine](https://github.com/iWangJiaxiang/WonderShine) 博客主题，基于 Astro 和 TypeScript 构建，使用 Markdown 编写内容、TOML 管理配置。

@@ -1,0 +1,1 @@
+import{t}from"./client.BTsM51KS.js";var e;document.addEventListener(`astro:page-load`,()=>{e!==document.body&&(e=document.body,document.querySelectorAll(`[data-post-url]`).forEach(e=>e.addEventListener(`click`,n=>{!(n.target instanceof Element)||n.target.closest(`a,button,input`)||window.getSelection()?.toString()||e.dataset.postUrl&&t(e.dataset.postUrl)})))});

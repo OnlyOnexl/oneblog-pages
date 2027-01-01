@@ -1,0 +1,15 @@
+{
+  "announcement": {
+    "enable": true,
+    "header": "重要公告",
+    "title": "OneBlog-v2",
+    "description": "WonderShine Astro × Git 即数据库 · 发文即可见。正在持续迭代更新，欢迎交流学习！",
+    "link": "/about/",
+    "linkText": "查看详情"
+  },
+  "siteinfo": {
+    "enable": true,
+    "header": "站点统计",
+    "startDate": "2024-11-01"
+  }
+}

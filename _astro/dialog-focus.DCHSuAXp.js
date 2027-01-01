@@ -1,0 +1,1 @@
+function e(e){if(e.key!==`Tab`||!(e.currentTarget instanceof HTMLDialogElement))return;let t=[...e.currentTarget.querySelectorAll(`a[href], button:not(:disabled), input:not(:disabled)`)].filter(e=>e.tabIndex>=0&&e.getClientRects().length>0),n=t[0],r=t.at(-1),i=e.shiftKey?n:r,a=e.shiftKey?r:n;a&&document.activeElement===i&&(e.preventDefault(),a.focus())}export{e as t};
